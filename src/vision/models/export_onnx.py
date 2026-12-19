@@ -15,12 +15,10 @@ import numpy as np
 import torch
 from torch import nn
 
-from vision.config import PROJECT_ROOT, load_config
-from vision.freeze import THRESHOLDS, file_hash
+from vision.config import ONNX_FOLDER, THRESHOLDS, load_config
+from vision.freeze import file_hash
 from vision.models.patchcore import PatchCore
 from vision.train import bank_path
-
-ONNX_FOLDER = PROJECT_ROOT / "models" / "onnx"
 
 
 class Describe(nn.Module):

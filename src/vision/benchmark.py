@@ -20,10 +20,9 @@ import torch
 import torch.nn.functional as F
 from PIL import Image
 
-from vision.config import PROJECT_ROOT, Config, load_config
+from vision.config import ONNX_FOLDER, PROJECT_ROOT, Config, load_config
 from vision.data.transforms import prepare_image, read_image
 from vision.localisation import find_defects
-from vision.models.export_onnx import ONNX_FOLDER
 from vision.models.patchcore import PatchCore, gaussian_blur, nearest_distance
 from vision.onnx_model import OnnxPatchCore
 from vision.train import bank_path

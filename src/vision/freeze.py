@@ -25,13 +25,12 @@ from torch import nn
 from torchvision.models import get_model
 
 from vision.calibration import pixel_threshold, score_threshold
-from vision.config import PROJECT_ROOT, Config, load_config, seed_everything
+from vision.config import PROJECT_ROOT, THRESHOLDS, Config, load_config, seed_everything
 from vision.data.datasets import InspectionDataset, batches
 from vision.models.patchcore import PatchCore
 from vision.supervised_comparison import CategoryExperiment, logistic
 from vision.train import bank_path
 
-THRESHOLDS = PROJECT_ROOT / "results" / "thresholds.json"
 LEARNS_FROM_DEFECTS = ("trivial", "logistic", "finetuned")
 # A threshold is the score of a real good part. Computing that score again can give a result that
 # is 0.00001 higher, and the part would be rejected. This margin prevents it.

@@ -4,8 +4,8 @@ A visual inspection system that learns what good parts look like, rejects parts 
 shows where the suspicious region is.
 
 **Status:** in development. PatchCore works, is benchmarked, shows where defects are, and is compared
-with supervised models. The final test is done, and the models run
-without PyTorch. A live demo, API and dashboard are still to come.
+with supervised models. The final test is done, the models run without PyTorch, and there is a live
+demo. API and dashboard are still to come.
 
 ## Results
 
@@ -108,7 +108,7 @@ published ones. There are only 5 to 13 images per type.
 ## Plan
 
 - PatchCore anomaly detection, trained on defect-free images only, on the 15 MVTec AD categories
-- A simulated conveyor, a FastAPI service and a Streamlit dashboard
+- A FastAPI service and a Streamlit dashboard
 
 ## Setup
 
@@ -131,10 +131,27 @@ Needs [uv](https://docs.astral.sh/uv/) and `make`.
 | `make export` | Export the tested models to ONNX, for use without PyTorch |
 | `make check-onnx` | Check that the exported models give the same answers |
 | `make benchmark` | Measure the time per image |
+| `make conveyor` | Watch the model inspect parts. Add `CATEGORY=transistor RATE=3` to change it |
 | `make eda` | Run the dataset notebook. The copy with pictures stays in `results/local/` |
 | `make test` | Run the tests |
 | `make lint` | Check code style |
 | `make check-private` | Check that no private file, dataset image or weight is in the git history |
+
+## Live demo
+
+`make conveyor` replays held-out images like parts on a conveyor, with the decision, the heatmap and
+the boxes. Escape ends it. Parts do not wait for the model: if they come too fast, some pass without
+inspection, and the window counts them as missed.
+
+It can also read a video file or a camera, and use only a part of the picture:
+
+```
+uv run --extra gpu python -m vision.stream --source video.mp4 --category cable --area 100 50 400 400
+```
+
+A model only knows the objects it was trained on. In front of a webcam, an MVTec model therefore says
+nothing useful. `scripts/capture.py` takes photos of an object of your own, with advice on light and
+position. Training on them is not built yet.
 
 ## Learning notebooks
 

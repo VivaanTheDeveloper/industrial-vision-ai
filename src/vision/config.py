@@ -14,6 +14,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = PROJECT_ROOT / "configs" / "default.yaml"
+THRESHOLDS = PROJECT_ROOT / "results" / "thresholds.json"
+ONNX_FOLDER = PROJECT_ROOT / "models" / "onnx"
 
 _DATA_PATHS = ("archive", "root", "manifest", "splits", "same_part_pairs")
 

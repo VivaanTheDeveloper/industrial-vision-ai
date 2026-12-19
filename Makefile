@@ -3,10 +3,10 @@
 TORCH ?= gpu
 RUN = uv run --locked --extra $(TORCH)
 
-.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib train localise readme-figure compare-supervised calibrate rehearse final-test export check-onnx benchmark
+.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib train localise readme-figure compare-supervised calibrate rehearse final-test export check-onnx benchmark conveyor
 
 help:
-	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib, train, localise, readme-figure, compare-supervised, calibrate, rehearse, final-test, export, check-onnx, benchmark
+	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib, train, localise, readme-figure, compare-supervised, calibrate, rehearse, final-test, export, check-onnx, benchmark, conveyor
 
 setup:
 	uv sync --locked --extra $(TORCH)
@@ -103,3 +103,9 @@ check-onnx:
 # Measure the time per image. Close other programs and plug in the laptop first.
 benchmark:
 	$(RUN) python -m vision.benchmark
+
+# Watch the model inspect parts. Example: make conveyor CATEGORY=transistor RATE=3
+CATEGORY ?= cable
+RATE ?= 2
+conveyor:
+	$(RUN) python -m vision.stream --category $(CATEGORY) --rate $(RATE)

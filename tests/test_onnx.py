@@ -81,7 +81,7 @@ def test_runs_without_pytorch():
     """The API image has no PyTorch, so nothing on this path may import it."""
     code = (
         "import sys; sys.modules['torch'] = None\n"
-        "import vision.onnx_model, vision.localisation, vision.data.transforms\n"
+        "import vision.inference, vision.stream\n"
         "from vision.config import load_config; load_config()"
     )
     subprocess.run([sys.executable, "-c", code], check=True)

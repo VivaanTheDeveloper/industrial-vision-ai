@@ -16,11 +16,9 @@ import numpy as np
 import pandas as pd
 import torch
 
-from vision.config import PROJECT_ROOT, load_config
+from vision.config import ONNX_FOLDER, PROJECT_ROOT, THRESHOLDS, load_config
 from vision.data.datasets import InspectionDataset, batches
-from vision.freeze import THRESHOLDS
 from vision.localisation import find_defects
-from vision.models.export_onnx import ONNX_FOLDER
 from vision.models.patchcore import PatchCore
 from vision.onnx_model import OnnxPatchCore
 from vision.train import bank_path

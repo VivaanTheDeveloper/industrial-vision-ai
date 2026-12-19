@@ -18,10 +18,9 @@ import numpy as np
 import pandas as pd
 import torch
 
-from vision.config import PROJECT_ROOT, Config, load_config, seed_everything
+from vision.config import PROJECT_ROOT, THRESHOLDS, Config, load_config, seed_everything
 from vision.evaluate import image_auroc
 from vision.freeze import (
-    THRESHOLDS,
     classifier_path,
     comparison_scores,
     comparison_thresholds,
