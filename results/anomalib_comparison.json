@@ -1,0 +1,92 @@
+{
+  "cable": {
+    "ours": {
+      "image_auroc": 0.9966,
+      "pixel_auroc": 0.9857,
+      "aupro": 0.9289
+    },
+    "same_settings": {
+      "image_auroc": 0.9993,
+      "pixel_auroc": 0.9854,
+      "aupro": 0.9274
+    },
+    "score_correlation": 0.9965,
+    "anomalib_default": {
+      "image_auroc": 0.9865,
+      "pixel_auroc": 0.9802,
+      "aupro": 0.9097
+    }
+  },
+  "metal_nut": {
+    "ours": {
+      "image_auroc": 0.9995,
+      "pixel_auroc": 0.9854,
+      "aupro": 0.9216
+    },
+    "same_settings": {
+      "image_auroc": 0.9985,
+      "pixel_auroc": 0.9853,
+      "aupro": 0.922
+    },
+    "score_correlation": 0.996,
+    "anomalib_default": {
+      "image_auroc": 0.9976,
+      "pixel_auroc": 0.982,
+      "aupro": 0.9193
+    }
+  },
+  "transistor": {
+    "ours": {
+      "image_auroc": 0.9996,
+      "pixel_auroc": 0.9753,
+      "aupro": 0.9481
+    },
+    "same_settings": {
+      "image_auroc": 1.0,
+      "pixel_auroc": 0.9754,
+      "aupro": 0.9495
+    },
+    "score_correlation": 0.9961,
+    "anomalib_default": {
+      "image_auroc": 0.9996,
+      "pixel_auroc": 0.9706,
+      "aupro": 0.9439
+    }
+  },
+  "screw": {
+    "ours": {
+      "image_auroc": 0.9686,
+      "pixel_auroc": 0.9885,
+      "aupro": 0.9392
+    },
+    "same_settings": {
+      "image_auroc": 0.9705,
+      "pixel_auroc": 0.9891,
+      "aupro": 0.9419
+    },
+    "score_correlation": 0.99,
+    "anomalib_default": {
+      "image_auroc": 0.9756,
+      "pixel_auroc": 0.9887,
+      "aupro": 0.9422
+    }
+  },
+  "tile": {
+    "ours": {
+      "image_auroc": 0.9823,
+      "pixel_auroc": 0.954,
+      "aupro": 0.7943
+    },
+    "same_settings": {
+      "image_auroc": 0.9841,
+      "pixel_auroc": 0.9534,
+      "aupro": 0.794
+    },
+    "score_correlation": 0.9991,
+    "anomalib_default": {
+      "image_auroc": 0.9885,
+      "pixel_auroc": 0.9474,
+      "aupro": 0.7934
+    }
+  }
+}

@@ -3,10 +3,10 @@
 TORCH ?= gpu
 RUN = uv run --locked --extra $(TORCH)
 
-.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts
+.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib
 
 help:
-	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts
+	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib
 
 setup:
 	uv sync --locked --extra $(TORCH)
@@ -55,3 +55,11 @@ splits:
 # Try to tell good from defective with trivial numbers such as brightness. Takes minutes.
 shortcuts:
 	$(RUN) python -m vision.shortcuts
+
+# Test the baseline and PatchCore on all 15 categories. Continues where it stopped.
+benchmark-accuracy:
+	$(RUN) python -m vision.standard_benchmark
+
+# Check our PatchCore against anomalib's, in a temporary environment. Needs an NVIDIA GPU.
+compare-anomalib:
+	uv run --no-project --python 3.11 --index https://download.pytorch.org/whl/cu126 --index-strategy unsafe-best-match --with torch==2.14.1+cu126 --with torchvision==0.29.1+cu126 --with anomalib==2.9.1 --with-editable . python scripts/compare_with_anomalib.py

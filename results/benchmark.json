@@ -1,0 +1,188 @@
+{
+  "settings": {
+    "seed": 42,
+    "image": {
+      "resize": 256,
+      "crop": 224
+    },
+    "patchcore": {
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V1",
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "neighbourhood": 3,
+      "coreset_ratio": 0.1,
+      "projection_size": 128,
+      "smoothing_sigma": 4.0
+    }
+  },
+  "categories": {
+    "bottle": {
+      "baseline_image_auroc": 0.9547619047619047,
+      "patchcore_image_auroc": 1.0,
+      "patchcore_pixel_auroc": 0.9834707933019217,
+      "patchcore_aupro": 0.929530540111756,
+      "train_images": 209,
+      "test_images": 83,
+      "bank_patches": 16385,
+      "bank_megabytes": 96.005859375,
+      "fit_seconds": 26.132957599999827
+    },
+    "cable": {
+      "baseline_image_auroc": 0.8504497751124438,
+      "patchcore_image_auroc": 0.9966266866566716,
+      "patchcore_pixel_auroc": 0.9856976409857312,
+      "patchcore_aupro": 0.9288873430600671,
+      "train_images": 224,
+      "test_images": 150,
+      "bank_patches": 17561,
+      "bank_megabytes": 102.896484375,
+      "fit_seconds": 29.89264009999988
+    },
+    "capsule": {
+      "baseline_image_auroc": 0.9062624650977263,
+      "patchcore_image_auroc": 0.9804547267650578,
+      "patchcore_pixel_auroc": 0.9872513427997185,
+      "patchcore_aupro": 0.9118318670608602,
+      "train_images": 219,
+      "test_images": 132,
+      "bank_patches": 17169,
+      "bank_megabytes": 100.599609375,
+      "fit_seconds": 28.937162700000044
+    },
+    "carpet": {
+      "baseline_image_auroc": 0.9333868378812198,
+      "patchcore_image_auroc": 0.9887640449438203,
+      "patchcore_pixel_auroc": 0.9882614972097634,
+      "patchcore_aupro": 0.9351544487814986,
+      "train_images": 280,
+      "test_images": 117,
+      "bank_patches": 21952,
+      "bank_megabytes": 128.625,
+      "fit_seconds": 41.79870409999967
+    },
+    "grid": {
+      "baseline_image_auroc": 0.5747702589807853,
+      "patchcore_image_auroc": 0.9782790309106097,
+      "patchcore_pixel_auroc": 0.9762897920600044,
+      "patchcore_aupro": 0.8901796865543792,
+      "train_images": 264,
+      "test_images": 78,
+      "bank_patches": 20697,
+      "bank_megabytes": 121.271484375,
+      "fit_seconds": 36.55864009999914
+    },
+    "hazelnut": {
+      "baseline_image_auroc": 0.8978571428571429,
+      "patchcore_image_auroc": 1.0,
+      "patchcore_pixel_auroc": 0.984176617599429,
+      "patchcore_aupro": 0.9320240493646331,
+      "train_images": 391,
+      "test_images": 110,
+      "bank_patches": 30654,
+      "bank_megabytes": 179.61328125,
+      "fit_seconds": 72.28666179999982
+    },
+    "leather": {
+      "baseline_image_auroc": 0.9619565217391304,
+      "patchcore_image_auroc": 1.0,
+      "patchcore_pixel_auroc": 0.9907265811852446,
+      "patchcore_aupro": 0.959233990018205,
+      "train_images": 245,
+      "test_images": 124,
+      "bank_patches": 19208,
+      "bank_megabytes": 112.546875,
+      "fit_seconds": 34.21504360000017
+    },
+    "metal_nut": {
+      "baseline_image_auroc": 0.7404692082111436,
+      "patchcore_image_auroc": 0.9995112414467253,
+      "patchcore_pixel_auroc": 0.9853877863400007,
+      "patchcore_aupro": 0.92158665599921,
+      "train_images": 220,
+      "test_images": 115,
+      "bank_patches": 17248,
+      "bank_megabytes": 101.0625,
+      "fit_seconds": 27.368072599999323
+    },
+    "pill": {
+      "baseline_image_auroc": 0.7738679759956355,
+      "patchcore_image_auroc": 0.9481723949809057,
+      "patchcore_pixel_auroc": 0.9764859728725037,
+      "patchcore_aupro": 0.9229020124548691,
+      "train_images": 267,
+      "test_images": 167,
+      "bank_patches": 20932,
+      "bank_megabytes": 122.6484375,
+      "fit_seconds": 37.14322949999951
+    },
+    "screw": {
+      "baseline_image_auroc": 0.6597663455626153,
+      "patchcore_image_auroc": 0.9686411149825784,
+      "patchcore_pixel_auroc": 0.9885084034989309,
+      "patchcore_aupro": 0.9391677200663833,
+      "train_images": 320,
+      "test_images": 160,
+      "bank_patches": 25088,
+      "bank_megabytes": 147.0,
+      "fit_seconds": 50.061517600000116
+    },
+    "tile": {
+      "baseline_image_auroc": 0.9621212121212122,
+      "patchcore_image_auroc": 0.9823232323232323,
+      "patchcore_pixel_auroc": 0.9539919222369164,
+      "patchcore_aupro": 0.7942691316043592,
+      "train_images": 230,
+      "test_images": 117,
+      "bank_patches": 18032,
+      "bank_megabytes": 105.65625,
+      "fit_seconds": 30.673803800000314
+    },
+    "toothbrush": {
+      "baseline_image_auroc": 0.8611111111111112,
+      "patchcore_image_auroc": 0.9944444444444445,
+      "patchcore_pixel_auroc": 0.9866486251633801,
+      "patchcore_aupro": 0.8634763904501379,
+      "train_images": 60,
+      "test_images": 42,
+      "bank_patches": 4704,
+      "bank_megabytes": 27.5625,
+      "fit_seconds": 7.020955000000868
+    },
+    "transistor": {
+      "baseline_image_auroc": 0.9133333333333333,
+      "patchcore_image_auroc": 0.9995833333333333,
+      "patchcore_pixel_auroc": 0.9753375253777079,
+      "patchcore_aupro": 0.9481324356372716,
+      "train_images": 213,
+      "test_images": 100,
+      "bank_patches": 16699,
+      "bank_megabytes": 97.845703125,
+      "fit_seconds": 28.43423719999919
+    },
+    "wood": {
+      "baseline_image_auroc": 0.9570175438596491,
+      "patchcore_image_auroc": 0.9894736842105263,
+      "patchcore_pixel_auroc": 0.937770107489503,
+      "patchcore_aupro": 0.833855705605016,
+      "train_images": 247,
+      "test_images": 79,
+      "bank_patches": 19364,
+      "bank_megabytes": 113.4609375,
+      "fit_seconds": 37.03053799999998
+    },
+    "zipper": {
+      "baseline_image_auroc": 0.975577731092437,
+      "patchcore_image_auroc": 0.9939600840336135,
+      "patchcore_pixel_auroc": 0.9825615528782015,
+      "patchcore_aupro": 0.9259648064354927,
+      "train_images": 240,
+      "test_images": 151,
+      "bank_patches": 18816,
+      "bank_megabytes": 110.25,
+      "fit_seconds": 31.07726240000011
+    }
+  }
+}
