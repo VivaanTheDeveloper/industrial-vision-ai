@@ -9,7 +9,6 @@ from pathlib import Path
 from typing import Annotated, Literal, Self
 
 import numpy as np
-import torch
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -134,6 +133,8 @@ def seed_everything(seed: int) -> None:
 
     Different hardware or library versions can still give slightly different results.
     """
+    import torch  # only here, because the API reads settings but has no PyTorch
+
     random.seed(seed)
     np.random.seed(seed)  # noqa: NPY002 - libraries such as scikit-learn use this global state
     torch.manual_seed(seed)

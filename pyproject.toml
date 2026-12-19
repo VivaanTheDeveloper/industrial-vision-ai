@@ -8,6 +8,7 @@ requires-python = "==3.11.*"
 dependencies = [
     "matplotlib==3.11.2",
     "numpy==2.4.6",
+    "onnxruntime==1.32.0",
     "opencv-python-headless==5.1.0.95",
     "pandas==3.1.2",
     "pillow==13.0.0",
@@ -25,6 +26,8 @@ gpu = ["torch==2.14.1", "torchvision==0.29.1"]
 dev = [
     "ipykernel==7.4.0",
     "nbconvert==7.18.0",
+    "onnx==1.24.0",
+    "onnxscript==0.7.2",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "ruff==0.17.8",

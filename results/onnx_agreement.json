@@ -1,0 +1,231 @@
+{
+  "tolerance": 0.01,
+  "compared_with_pytorch_on_cpu": {
+    "images": 841,
+    "largest_score_difference": 9.298324584960938e-06,
+    "largest_map_difference": 3.8117170333862305e-05,
+    "different_decisions": 0,
+    "different_box_counts": 0,
+    "categories": {
+      "bottle": {
+        "images": 41,
+        "largest_score_difference": 9.298324584960938e-06,
+        "largest_map_difference": 3.8117170333862305e-05,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "cable": {
+        "images": 74,
+        "largest_score_difference": 5.7220458984375e-06,
+        "largest_map_difference": 6.079673767089844e-06,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "capsule": {
+        "images": 64,
+        "largest_score_difference": 5.900859832763672e-06,
+        "largest_map_difference": 1.4513731002807617e-05,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "carpet": {
+        "images": 56,
+        "largest_score_difference": 3.814697265625e-06,
+        "largest_map_difference": 6.318092346191406e-06,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "grid": {
+        "images": 37,
+        "largest_score_difference": 7.987022399902344e-06,
+        "largest_map_difference": 1.1444091796875e-05,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "hazelnut": {
+        "images": 54,
+        "largest_score_difference": 5.4836273193359375e-06,
+        "largest_map_difference": 5.245208740234375e-06,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "leather": {
+        "images": 60,
+        "largest_score_difference": 5.4836273193359375e-06,
+        "largest_map_difference": 6.67572021484375e-06,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "metal_nut": {
+        "images": 56,
+        "largest_score_difference": 3.2186508178710938e-06,
+        "largest_map_difference": 1.0848045349121094e-05,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "pill": {
+        "images": 81,
+        "largest_score_difference": 5.364418029785156e-06,
+        "largest_map_difference": 7.987022399902344e-06,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "screw": {
+        "images": 78,
+        "largest_score_difference": 5.7220458984375e-06,
+        "largest_map_difference": 7.510185241699219e-06,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "tile": {
+        "images": 57,
+        "largest_score_difference": 4.5299530029296875e-06,
+        "largest_map_difference": 8.404254913330078e-06,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "toothbrush": {
+        "images": 21,
+        "largest_score_difference": 3.814697265625e-06,
+        "largest_map_difference": 8.58306884765625e-06,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "transistor": {
+        "images": 50,
+        "largest_score_difference": 6.794929504394531e-06,
+        "largest_map_difference": 8.463859558105469e-06,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "wood": {
+        "images": 38,
+        "largest_score_difference": 5.0067901611328125e-06,
+        "largest_map_difference": 5.364418029785156e-06,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "zipper": {
+        "images": 74,
+        "largest_score_difference": 6.4373016357421875e-06,
+        "largest_map_difference": 1.2278556823730469e-05,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      }
+    }
+  },
+  "compared_with_pytorch_on_cuda": {
+    "images": 841,
+    "largest_score_difference": 0.0037949085235595703,
+    "largest_map_difference": 0.009773313999176025,
+    "different_decisions": 0,
+    "different_box_counts": 0,
+    "categories": {
+      "bottle": {
+        "images": 41,
+        "largest_score_difference": 0.00035953521728515625,
+        "largest_map_difference": 0.004317283630371094,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "cable": {
+        "images": 74,
+        "largest_score_difference": 0.0037949085235595703,
+        "largest_map_difference": 0.0031211376190185547,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "capsule": {
+        "images": 64,
+        "largest_score_difference": 0.0010553598403930664,
+        "largest_map_difference": 0.004598498344421387,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "carpet": {
+        "images": 56,
+        "largest_score_difference": 0.0006043910980224609,
+        "largest_map_difference": 0.0007929801940917969,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "grid": {
+        "images": 37,
+        "largest_score_difference": 0.00031375885009765625,
+        "largest_map_difference": 0.0006427764892578125,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "hazelnut": {
+        "images": 54,
+        "largest_score_difference": 0.0004754066467285156,
+        "largest_map_difference": 0.004868447780609131,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "leather": {
+        "images": 60,
+        "largest_score_difference": 0.0015211105346679688,
+        "largest_map_difference": 0.0014009475708007812,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "metal_nut": {
+        "images": 56,
+        "largest_score_difference": 0.0004901885986328125,
+        "largest_map_difference": 0.004925847053527832,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "pill": {
+        "images": 81,
+        "largest_score_difference": 0.0006859302520751953,
+        "largest_map_difference": 0.0059282779693603516,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "screw": {
+        "images": 78,
+        "largest_score_difference": 0.0012919902801513672,
+        "largest_map_difference": 0.004472017288208008,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "tile": {
+        "images": 57,
+        "largest_score_difference": 0.0005514621734619141,
+        "largest_map_difference": 0.0006120204925537109,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "toothbrush": {
+        "images": 21,
+        "largest_score_difference": 0.0002903938293457031,
+        "largest_map_difference": 0.009773313999176025,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "transistor": {
+        "images": 50,
+        "largest_score_difference": 0.0005433559417724609,
+        "largest_map_difference": 0.002215266227722168,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "wood": {
+        "images": 38,
+        "largest_score_difference": 0.0004936456680297852,
+        "largest_map_difference": 0.0013241767883300781,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      },
+      "zipper": {
+        "images": 74,
+        "largest_score_difference": 0.0007185935974121094,
+        "largest_map_difference": 0.0014925003051757812,
+        "different_decisions": 0,
+        "different_box_counts": 0
+      }
+    }
+  }
+}
