@@ -4,8 +4,8 @@ A visual inspection system that learns what good parts look like, rejects parts 
 shows where the suspicious region is.
 
 **Status:** in development. PatchCore works, is benchmarked, shows where defects are, and is compared
-with supervised models. The final test is done, the models run without PyTorch, and there is a live
-demo. API and dashboard are still to come.
+with supervised models. The final test is done, and there is a live demo, an API and a dashboard.
+Docker is still to come.
 
 ## Results
 
@@ -108,7 +108,7 @@ published ones. There are only 5 to 13 images per type.
 ## Plan
 
 - PatchCore anomaly detection, trained on defect-free images only, on the 15 MVTec AD categories
-- A FastAPI service and a Streamlit dashboard
+- Docker images for the API and the dashboard
 
 ## Setup
 
@@ -132,6 +132,8 @@ Needs [uv](https://docs.astral.sh/uv/) and `make`.
 | `make check-onnx` | Check that the exported models give the same answers |
 | `make benchmark` | Measure the time per image |
 | `make conveyor` | Watch the model inspect parts. Add `CATEGORY=transistor RATE=3` to change it |
+| `make serve` | Start the API at http://localhost:8000/docs |
+| `make dashboard` | Start the dashboard at http://localhost:8501. The API must run already |
 | `make eda` | Run the dataset notebook. The copy with pictures stays in `results/local/` |
 | `make test` | Run the tests |
 | `make lint` | Check code style |
@@ -152,6 +154,25 @@ uv run --extra gpu python -m vision.stream --source video.mp4 --category cable -
 A model only knows the objects it was trained on. In front of a webcam, an MVTec model therefore says
 nothing useful. `scripts/capture.py` takes photos of an object of your own, with advice on light and
 position. Training on them is not built yet.
+
+## API and dashboard
+
+Run `make export` once, then `make serve` in one terminal and `make dashboard` in another.
+
+| Request | What it does |
+|---|---|
+| `POST /inspect` | Inspect a picture: decision, score, limit, boxes, heatmap and time |
+| `GET /history` | Past inspections. They are kept in a SQLite file in `data/history/` |
+| `GET /model/info` | Products, limits, memory bank sizes and final test results |
+| `GET /health` | Whether the service is ready |
+
+The dashboard inspects single pictures, simulates a conveyor, and shows the history and the measured
+results. It has no model of its own and asks the API.
+
+PatchCore finds defects but cannot name them. For `metal_nut`, a second model suggests a type for
+rejected parts. It is only a guess: in the final test it was right for 36 of 48 defects.
+
+There is no login, so both only accept connections from the same computer.
 
 ## Learning notebooks
 

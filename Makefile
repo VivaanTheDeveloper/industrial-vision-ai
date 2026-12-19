@@ -3,10 +3,10 @@
 TORCH ?= gpu
 RUN = uv run --locked --extra $(TORCH)
 
-.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib train localise readme-figure compare-supervised calibrate rehearse final-test export check-onnx benchmark conveyor
+.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib train localise readme-figure compare-supervised calibrate rehearse final-test export check-onnx benchmark conveyor serve dashboard
 
 help:
-	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib, train, localise, readme-figure, compare-supervised, calibrate, rehearse, final-test, export, check-onnx, benchmark, conveyor
+	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib, train, localise, readme-figure, compare-supervised, calibrate, rehearse, final-test, export, check-onnx, benchmark, conveyor, serve, dashboard
 
 setup:
 	uv sync --locked --extra $(TORCH)
@@ -109,3 +109,11 @@ CATEGORY ?= cable
 RATE ?= 2
 conveyor:
 	$(RUN) python -m vision.stream --category $(CATEGORY) --rate $(RATE)
+
+# Start the inspection service. Its description is at http://localhost:8000/docs
+serve:
+	$(RUN) uvicorn api.main:app --host 127.0.0.1 --port 8000
+
+# Start the dashboard at http://localhost:8501. The service must run already.
+dashboard:
+	$(RUN) python -m streamlit run dashboard/app.py --server.address 127.0.0.1
