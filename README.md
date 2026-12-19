@@ -20,12 +20,11 @@ shows where the suspicious region is.
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Photo] --> B[Pretrained network<br>describes 28 x 28 patches]
     B --> C[Compare each patch with<br>patches of good parts]
-    C --> D[Heatmap:<br>distance per patch]
-    D --> E[Score:<br>the worst patch]
-    E --> F{Above the<br>threshold?}
+    C --> D[Heatmap: distance per patch<br>Score: the worst patch]
+    D --> F{Above the<br>threshold?}
     F -->|no| G[Accept]
     F -->|yes| H[Reject,<br>with boxes]
 ```
