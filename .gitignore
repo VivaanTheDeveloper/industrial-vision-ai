@@ -1,0 +1,43 @@
+# Private files: these stay on the laptop.
+/PROGRESS.md
+# Other notes in the top folder; only the README is public
+/*.md
+!/README.md
+/private/
+# Hidden folders hold local tool settings, except these two
+/.*/
+!/.github/
+!/.streamlit/
+.env
+
+# MVTec AD is CC BY-NC-SA 4.0 and is never committed, and neither are images made from it.
+# The leading slash matters: without it, "data/" would also hide src/vision/data/.
+/data/*
+!/data/README.md
+/results/local/
+
+# Weights and memory banks are rebuilt with `make train`.
+/models/*
+!/models/model_card.md
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.onnx.data
+*.safetensors
+*.npy
+*.npz
+*.faiss
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
