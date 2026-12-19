@@ -3,10 +3,31 @@
 A visual inspection system that learns what good parts look like, rejects parts that deviate, and
 shows where the suspicious region is.
 
-**Status:** in development. PatchCore works, is benchmarked shows where defects are, and is compared
-with supervised models. Final thresholds, ONNX export, API and dashboard are still to come.
+**Status:** in development. PatchCore works, is benchmarked, shows where defects are, and is compared
+with supervised models. The final test is done. ONNX export, API and dashboard are still to come.
 
-## Results so far
+## Results
+
+### Final test: accept or reject?
+
+On held-out images that were used once. All thresholds and models were
+[fixed and committed](results/thresholds.json) before.
+
+| Category | Defects caught | Good parts rejected |
+|---|---|---|
+| `cable` | 47 of 47 | 1 of 29 |
+| `metal_nut` | 45 of 48 | 0 of 11 |
+| `transistor` | 20 of 20 | 3 of 30 |
+| **All 15 categories** | **581 of 648 (89.7%)** | **12 of 236 (5.1%)** |
+
+- **The target was to reject at most 5% of good parts.** With this many images, the true share can be
+  anywhere from 3 to 9%, and the true share of defects caught from 87 to 92%.
+- **Missing or misplaced parts:** all 16 were caught (`missing_cable` 6, `missing_wire` 5, `misplaced` 5).
+- **Not ready for every product.** Defects caught: `capsule` 66.1%, `pill` 69.9%, `screw` 72.1%.
+
+[All categories, defect types and models](results/final_test.md)
+
+### Benchmark: comparable with published results
 
 Average over all 15 MVTec AD categories, official split, one run:
 
@@ -52,22 +73,20 @@ the mask, and each connected area gets a box. On calibration images, which are n
 ### What about a defect nobody has seen before?
 
 A classifier learns from labelled defects. So we left one defect type out of its training at a time,
-and tested on exactly that type: 15 types in `cable`, `metal_nut` and `transistor`.
+and tested on held-out images of exactly that type: 15 types in `cable`, `metal_nut` and `transistor`.
 
 | Model | Caught, type known | Caught, type never seen | Image AUROC, type never seen |
 |---|---|---|---|
-| PatchCore, learns from good parts only | 99% | 99% | 99.55 |
-| Fine-tuned ResNet-18 | 96% | 81% | 91.21 |
-| Logistic regression on frozen features | 73% | 52% | 78.64 |
+| PatchCore, learns from good parts only | 98.3% | 98.3% | 99.81 |
+| Fine-tuned ResNet-18 | 95.3% | 75.6% | 90.95 |
+| Logistic regression on frozen features | 74.6% | 58.5% | 83.09 |
 
-- **The classifier is good at what it knows.** In `metal_nut` it caught 45 of 45 defects and rejected
-  0 of 11 good parts. It also needs labelled defects, which PatchCore does not.
-- **The classifier can name the defect.** In `metal_nut` it named 37 of 45 types correctly.
-- **The thresholds here are not final.** In `transistor`, PatchCore rejected 9 of 30 good parts instead of
-  the intended 5%. The AUROC column does not depend on a threshold.
+- **The classifier is good at what it knows.** In `metal_nut` it beat PatchCore: 48 of 48 defects caught
+  against 45, and both rejected no good part. But it needs labelled defects, PatchCore does not.
+- **The classifier can name the defect, with mistakes.** In `metal_nut` it named 36 of 48 correctly.
 
-These are calibration images, 5 to 12 per type. Supervised models learn from part of MVTec's test
-set, so the numbers are not comparable with published ones. [All results](results/comparison.md)
+Supervised models learn from part of MVTec's test set, so these numbers are not comparable with
+published ones. There are only 5 to 13 images per type.
 
 ## Plan
 
@@ -90,6 +109,8 @@ Needs [uv](https://docs.astral.sh/uv/) and `make`.
 | `make train` | Build the memory banks that the demo uses |
 | `make localise` | Choose pixel thresholds, measure the boxes and draw examples |
 | `make compare-supervised` | Compare PatchCore with supervised models. Takes about 35 minutes |
+| `make calibrate` | Choose all thresholds and train the final classifiers |
+| `make final-test` | Test on the held-out images. Never overwrites the first result |
 | `make eda` | Run the dataset notebook. The copy with pictures stays in `results/local/` |
 | `make test` | Run the tests |
 | `make lint` | Check code style |
