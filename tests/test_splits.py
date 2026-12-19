@@ -15,9 +15,9 @@ NO_PAIRS = pd.DataFrame({"path_a": [], "path_b": []}, dtype=object)
 
 @pytest.fixture
 def manifest():
-    """Fake rows: 'screw' is a focus category, 'bottle' is not."""
+    """Fake rows: 'cable' is a focus category, 'bottle' is not."""
     rows = []
-    for category in ("bottle", "screw"):
+    for category in ("bottle", "cable"):
         for folder, count in {
             "train/good": 40,
             "test/good": 21,
@@ -55,10 +55,10 @@ def test_split_sizes(manifest):
 def test_classifier_and_patchcore_share_the_held_out_images(manifest):
     splits = make_splits(manifest, NO_PAIRS, load_config())
     assert (splits.loc[splits["category"] == "bottle", "supervised"] == "").all()
-    screw = splits[splits["category"] == "screw"]
-    assert ((screw["supervised"] == "held_out") == (screw["part"] == "held_out")).all()
-    assert set(screw.loc[screw["part"] == "validation", "supervised"]) == {"validation"}
-    train = screw[screw["supervised"] == "train"]
+    cable = splits[splits["category"] == "cable"]
+    assert ((cable["supervised"] == "held_out") == (cable["part"] == "held_out")).all()
+    assert set(cable.loc[cable["part"] == "validation", "supervised"]) == {"validation"}
+    train = cable[cable["supervised"] == "train"]
     assert set(train["defect_type"]) == {"good", "scratch", "dent"}
 
 
@@ -66,23 +66,23 @@ def test_splits_repeat_and_categories_are_independent(manifest):
     config = load_config()
     both = make_splits(manifest, NO_PAIRS, config)
     assert both.equals(make_splits(manifest, NO_PAIRS, config))
-    alone = manifest[manifest["category"] == "screw"].reset_index(drop=True)
+    alone = manifest[manifest["category"] == "cable"].reset_index(drop=True)
     alone = make_splits(alone, NO_PAIRS, config)
-    expected = both[both["category"] == "screw"].reset_index(drop=True)
+    expected = both[both["category"] == "cable"].reset_index(drop=True)
     assert alone.equals(expected)
 
 
 def test_photos_of_the_same_part_stay_together(manifest):
     pairs = pairs_of(
-        *[(f"screw/test/scratch/{i:03}.png", f"screw/test/dent/{i:03}.png") for i in range(6)],
-        ("screw/test/scratch/000.png", "screw/test/scratch/010.png"),
-        ("screw/train/good/000.png", "screw/train/good/001.png"),
+        *[(f"cable/test/scratch/{i:03}.png", f"cable/test/dent/{i:03}.png") for i in range(6)],
+        ("cable/test/scratch/000.png", "cable/test/scratch/010.png"),
+        ("cable/train/good/000.png", "cable/train/good/001.png"),
     )
     for seed in range(20):
         config = load_config().model_copy(update={"seed": seed})
         splits = make_splits(manifest, pairs, config)
         assert leaks(splits, pairs) == []
-        held_out = splits[(splits["category"] == "screw") & (splits["part"] == "held_out")]
+        held_out = splits[(splits["category"] == "cable") & (splits["part"] == "held_out")]
         assert held_out["defect_type"].value_counts().to_dict() == {
             "good": 11,
             "scratch": 10,
@@ -105,11 +105,11 @@ def test_leaks_are_found(manifest):
 
 
 def test_pairs_across_mvtecs_own_sets_are_counted_not_blocked(manifest):
-    pairs = pairs_of(("screw/train/good/000.png", "screw/test/scratch/000.png"))
+    pairs = pairs_of(("cable/train/good/000.png", "cable/test/scratch/000.png"))
     splits = make_splits(manifest, pairs, load_config())
     report = build_report(splits, pairs)
     assert report["leaks"] == []
-    assert report["same_part_pairs_across_mvtec_train_and_test"] == {"screw": 1}
+    assert report["same_part_pairs_across_mvtec_train_and_test"] == {"cable": 1}
 
 
 def test_part_groups_follow_chains():

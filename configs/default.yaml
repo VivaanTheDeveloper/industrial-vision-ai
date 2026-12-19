@@ -7,7 +7,7 @@ data:
   manifest: data/manifest.csv
   splits: data/splits.csv
   same_part_pairs: configs/same_part_pairs.csv  # photos of the same part, kept in one split
-  focus_categories: [metal_nut, screw, transistor]
+  focus_categories: [cable, metal_nut, transistor]
 
 image:
   resize: 256
@@ -15,9 +15,12 @@ image:
 
 patchcore:
   backbone: wide_resnet50_2
+  weights: IMAGENET1K_V1   # torchvision's original weights, as used when the paper was written
   layers: [layer2, layer3]
   neighbourhood: 3       # patch features are averaged over a 3x3 area
   coreset_ratio: 0.10    # share of patches kept in the memory bank
+  projection_size: 128   # shorter patch descriptions, used only for choosing the coreset
+  smoothing_sigma: 4     # blur of the anomaly map, in pixels
 
 splits:
   good_validation_fraction: 0.15   # training good images kept out of the deployed memory bank

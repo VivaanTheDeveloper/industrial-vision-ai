@@ -1,6 +1,6 @@
 {
   "seed": 42,
-  "splits_sha256": "72f643fa9deee7abab1c3f07f0dc9bcdd023ac9e116c6400c5fcaf6a8f7ddc04",
+  "splits_sha256": "01e5a1b383a2313d474ea8fdf3fa4c68c736f63d832f3b86fe68bbc4bc839f67",
   "leaks": [],
   "same_part_pairs": 162,
   "same_part_pairs_across_mvtec_train_and_test": {
@@ -366,6 +366,41 @@
     }
   },
   "supervised": {
+    "cable": {
+      "held_out": {
+        "bent_wire": 7,
+        "cable_swap": 6,
+        "combined": 6,
+        "cut_inner_insulation": 7,
+        "cut_outer_insulation": 5,
+        "good": 29,
+        "missing_cable": 6,
+        "missing_wire": 5,
+        "poke_insulation": 5
+      },
+      "train": {
+        "bent_wire": 5,
+        "cable_swap": 5,
+        "combined": 4,
+        "cut_inner_insulation": 5,
+        "cut_outer_insulation": 4,
+        "good": 212,
+        "missing_cable": 5,
+        "missing_wire": 4,
+        "poke_insulation": 4
+      },
+      "validation": {
+        "bent_wire": 1,
+        "cable_swap": 1,
+        "combined": 1,
+        "cut_inner_insulation": 2,
+        "cut_outer_insulation": 1,
+        "good": 41,
+        "missing_cable": 1,
+        "missing_wire": 1,
+        "poke_insulation": 1
+      }
+    },
     "metal_nut": {
       "held_out": {
         "bent": 13,
@@ -387,32 +422,6 @@
         "flip": 3,
         "good": 36,
         "scratch": 3
-      }
-    },
-    "screw": {
-      "held_out": {
-        "good": 21,
-        "manipulated_front": 12,
-        "scratch_head": 12,
-        "scratch_neck": 13,
-        "thread_side": 12,
-        "thread_top": 12
-      },
-      "train": {
-        "good": 286,
-        "manipulated_front": 9,
-        "scratch_head": 9,
-        "scratch_neck": 9,
-        "thread_side": 8,
-        "thread_top": 8
-      },
-      "validation": {
-        "good": 54,
-        "manipulated_front": 3,
-        "scratch_head": 3,
-        "scratch_neck": 3,
-        "thread_side": 3,
-        "thread_top": 3
       }
     },
     "transistor": {
