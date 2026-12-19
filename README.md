@@ -3,8 +3,8 @@
 A visual inspection system that learns what good parts look like, rejects parts that deviate, and
 shows where the suspicious region is.
 
-**Status:** in development. PatchCore works, is benchmarked and shows where defects are. The supervised
-comparison, final thresholds, ONNX export, API and dashboard are still to come.
+**Status:** in development. PatchCore works, is benchmarked shows where defects are, and is compared
+with supervised models. Final thresholds, ONNX export, API and dashboard are still to come.
 
 ## Results so far
 
@@ -49,10 +49,29 @@ the mask, and each connected area gets a box. On calibration images, which are n
 - **Not every category works this well.** In `capsule`, 32 of 53 defective images get a box on the defect, and in
   `pill` 40 of 68. [All categories](results/localisation.md)
 
+### What about a defect nobody has seen before?
+
+A classifier learns from labelled defects. So we left one defect type out of its training at a time,
+and tested on exactly that type: 15 types in `cable`, `metal_nut` and `transistor`.
+
+| Model | Caught, type known | Caught, type never seen | Image AUROC, type never seen |
+|---|---|---|---|
+| PatchCore, learns from good parts only | 99% | 99% | 99.55 |
+| Fine-tuned ResNet-18 | 96% | 81% | 91.21 |
+| Logistic regression on frozen features | 73% | 52% | 78.64 |
+
+- **The classifier is good at what it knows.** In `metal_nut` it caught 45 of 45 defects and rejected
+  0 of 11 good parts. It also needs labelled defects, which PatchCore does not.
+- **The classifier can name the defect.** In `metal_nut` it named 37 of 45 types correctly.
+- **The thresholds here are not final.** In `transistor`, PatchCore rejected 9 of 30 good parts instead of
+  the intended 5%. The AUROC column does not depend on a threshold.
+
+These are calibration images, 5 to 12 per type. Supervised models learn from part of MVTec's test
+set, so the numbers are not comparable with published ones. [All results](results/comparison.md)
+
 ## Plan
 
 - PatchCore anomaly detection, trained on defect-free images only, on the 15 MVTec AD categories
-- A supervised classifier as a comparison, including on a defect type it has never seen
 - ONNX export, a simulated conveyor, a FastAPI service and a Streamlit dashboard
 
 ## Setup
@@ -70,6 +89,7 @@ Needs [uv](https://docs.astral.sh/uv/) and `make`.
 | `make compare-anomalib` | Compare our PatchCore with anomalib's |
 | `make train` | Build the memory banks that the demo uses |
 | `make localise` | Choose pixel thresholds, measure the boxes and draw examples |
+| `make compare-supervised` | Compare PatchCore with supervised models. Takes about 35 minutes |
 | `make eda` | Run the dataset notebook. The copy with pictures stays in `results/local/` |
 | `make test` | Run the tests |
 | `make lint` | Check code style |
