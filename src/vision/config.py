@@ -78,6 +78,12 @@ class SplitConfig(_Section):
     supervised_validation_fraction: Fraction
 
 
+class LocalisationConfig(_Section):
+    """How anomaly maps become boxes."""
+
+    min_area: int = Field(gt=0)
+
+
 class CalibrationConfig(_Section):
     """The rule for choosing the accept/reject threshold."""
 
@@ -92,6 +98,7 @@ class Config(_Section):
     image: ImageConfig
     patchcore: PatchCoreConfig
     splits: SplitConfig
+    localisation: LocalisationConfig
     calibration: CalibrationConfig
 
 

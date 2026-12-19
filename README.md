@@ -3,8 +3,8 @@
 A visual inspection system that learns what good parts look like, rejects parts that deviate, and
 shows where the suspicious region is.
 
-**Status:** in development. PatchCore works and is benchmarked. The supervised comparison, thresholds,
-ONNX export, API and dashboard are still to come.
+**Status:** in development. PatchCore works, is benchmarked and shows where defects are. The supervised
+comparison, final thresholds, ONNX export, API and dashboard are still to come.
 
 ## Results so far
 
@@ -29,6 +29,26 @@ itself gives the same values as MVTec's evaluation code.
 **Read these numbers with care.** They need no threshold, so they do not say how many good parts would
 be rejected. MVTec's images have [known problems](data/README.md#two-problems-in-the-dataset) too.
 
+### Where is the defect?
+
+![Photo, true defect, heatmap and box for four drawn washers](docs/images/localisation.png)
+
+These washers are drawn in code, because the dataset's licence does not allow its images here. Run
+`make train localise` to get the same pictures for MVTec in `results/local/`.
+
+Heatmap colours are tied to the threshold, so a good part stays blue. Pixels above the threshold form
+the mask, and each connected area gets a box. On calibration images, which are not the final test:
+
+| Category | Defective images with a box on the defect | Boxes on a defect | Unseen good training images with a box |
+|---|---|---|---|
+| cable | 44 of 45 | 47 of 48 | 2 of 33 |
+| metal_nut | 42 of 45 | 52 of 53 | 0 of 33 |
+| transistor | 20 of 20 | 21 of 21 | 0 of 31 |
+
+- **Boxes show the place, not the exact outline.** Marked areas are often larger than the defect.
+- **Not every category works this well.** In `capsule`, 32 of 53 defective images get a box on the defect, and in
+  `pill` 40 of 68. [All categories](results/localisation.md)
+
 ## Plan
 
 - PatchCore anomaly detection, trained on defect-free images only, on the 15 MVTec AD categories
@@ -48,6 +68,8 @@ Needs [uv](https://docs.astral.sh/uv/) and `make`.
 | `make shortcuts` | Test whether trivial image statistics give the answer away |
 | `make benchmark-accuracy` | Benchmark the baseline and PatchCore on all 15 categories |
 | `make compare-anomalib` | Compare our PatchCore with anomalib's |
+| `make train` | Build the memory banks that the demo uses |
+| `make localise` | Choose pixel thresholds, measure the boxes and draw examples |
 | `make eda` | Run the dataset notebook. The copy with pictures stays in `results/local/` |
 | `make test` | Run the tests |
 | `make lint` | Check code style |

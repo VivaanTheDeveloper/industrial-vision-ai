@@ -3,10 +3,10 @@
 TORCH ?= gpu
 RUN = uv run --locked --extra $(TORCH)
 
-.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib
+.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib train localise readme-figure
 
 help:
-	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib
+	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib, train, localise, readme-figure
 
 setup:
 	uv sync --locked --extra $(TORCH)
@@ -63,3 +63,15 @@ benchmark-accuracy:
 # Check our PatchCore against anomalib's, in a temporary environment. Needs an NVIDIA GPU.
 compare-anomalib:
 	uv run --no-project --python 3.11 --index https://download.pytorch.org/whl/cu126 --index-strategy unsafe-best-match --with torch==2.14.1+cu126 --with torchvision==0.29.1+cu126 --with anomalib==2.9.1 --with-editable . python scripts/compare_with_anomalib.py
+
+# Build the memory banks that the demo uses. They are saved in models/, which git ignores.
+train:
+	$(RUN) python -m vision.train
+
+# Choose pixel thresholds, measure the boxes on the calibration images and draw examples.
+localise:
+	$(RUN) python -m vision.localisation_report
+
+# Draw the README example. It uses washers drawn in code, so it may be published.
+readme-figure:
+	$(RUN) python scripts/draw_readme_figure.py

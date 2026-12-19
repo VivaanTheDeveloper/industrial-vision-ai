@@ -1,0 +1,362 @@
+{
+  "settings": {
+    "seed": 42,
+    "image": {
+      "resize": 256,
+      "crop": 224
+    },
+    "patchcore": {
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V1",
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "neighbourhood": 3,
+      "coreset_ratio": 0.1,
+      "projection_size": 128,
+      "smoothing_sigma": 4.0
+    },
+    "splits": {
+      "good_validation_fraction": 0.15,
+      "calibration_fraction": 0.5,
+      "supervised_validation_fraction": 0.3
+    },
+    "localisation": {
+      "min_area": 64
+    },
+    "calibration": {
+      "max_false_reject_rate": 0.05
+    }
+  },
+  "categories": {
+    "bottle": {
+      "threshold": 1.4537317752838135,
+      "good_images": 10,
+      "good_with_box": 0,
+      "validation_images": 31,
+      "validation_with_box": 2,
+      "defective_images": 31,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 31,
+      "defects": 31,
+      "defects_found": 31,
+      "boxes": 42,
+      "boxes_right": 31,
+      "mean_overlap": 0.3817127238021556,
+      "images_found_by_type": {
+        "broken_large": "10 of 10",
+        "broken_small": "11 of 11",
+        "contamination": "10 of 10"
+      }
+    },
+    "cable": {
+      "threshold": 2.267075777053833,
+      "good_images": 29,
+      "good_with_box": 1,
+      "validation_images": 33,
+      "validation_with_box": 2,
+      "defective_images": 45,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 44,
+      "defects": 65,
+      "defects_found": 58,
+      "boxes": 48,
+      "boxes_right": 47,
+      "mean_overlap": 0.48164415189371707,
+      "images_found_by_type": {
+        "bent_wire": "6 of 6",
+        "cable_swap": "6 of 6",
+        "combined": "5 of 5",
+        "cut_inner_insulation": "7 of 7",
+        "cut_outer_insulation": "5 of 5",
+        "missing_cable": "6 of 6",
+        "missing_wire": "5 of 5",
+        "poke_insulation": "4 of 5"
+      }
+    },
+    "capsule": {
+      "threshold": 1.5191622972488403,
+      "good_images": 11,
+      "good_with_box": 0,
+      "validation_images": 32,
+      "validation_with_box": 0,
+      "defective_images": 53,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 32,
+      "defects": 59,
+      "defects_found": 32,
+      "boxes": 34,
+      "boxes_right": 32,
+      "mean_overlap": 0.20567069227019075,
+      "images_found_by_type": {
+        "crack": "8 of 11",
+        "faulty_imprint": "3 of 11",
+        "poke": "5 of 10",
+        "scratch": "6 of 11",
+        "squeeze": "10 of 10"
+      }
+    },
+    "carpet": {
+      "threshold": 1.7882964611053467,
+      "good_images": 14,
+      "good_with_box": 0,
+      "validation_images": 42,
+      "validation_with_box": 0,
+      "defective_images": 42,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 40,
+      "defects": 44,
+      "defects_found": 41,
+      "boxes": 42,
+      "boxes_right": 41,
+      "mean_overlap": 0.3136995191613502,
+      "images_found_by_type": {
+        "color": "9 of 9",
+        "cut": "8 of 8",
+        "hole": "8 of 8",
+        "metal_contamination": "7 of 8",
+        "thread": "8 of 9"
+      }
+    },
+    "grid": {
+      "threshold": 1.8297184705734253,
+      "good_images": 10,
+      "good_with_box": 0,
+      "validation_images": 39,
+      "validation_with_box": 1,
+      "defective_images": 27,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 20,
+      "defects": 73,
+      "defects_found": 50,
+      "boxes": 31,
+      "boxes_right": 31,
+      "mean_overlap": 0.1924642537712662,
+      "images_found_by_type": {
+        "bent": "5 of 6",
+        "broken": "6 of 6",
+        "glue": "2 of 5",
+        "metal_contamination": "3 of 5",
+        "thread": "4 of 5"
+      }
+    },
+    "hazelnut": {
+      "threshold": 2.2227907180786133,
+      "good_images": 20,
+      "good_with_box": 1,
+      "validation_images": 58,
+      "validation_with_box": 9,
+      "defective_images": 34,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 34,
+      "defects": 47,
+      "defects_found": 44,
+      "boxes": 36,
+      "boxes_right": 35,
+      "mean_overlap": 0.247995603721145,
+      "images_found_by_type": {
+        "crack": "9 of 9",
+        "cut": "8 of 8",
+        "hole": "9 of 9",
+        "print": "8 of 8"
+      }
+    },
+    "leather": {
+      "threshold": 1.4435516595840454,
+      "good_images": 16,
+      "good_with_box": 0,
+      "validation_images": 36,
+      "validation_with_box": 0,
+      "defective_images": 44,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 44,
+      "defects": 47,
+      "defects_found": 47,
+      "boxes": 50,
+      "boxes_right": 47,
+      "mean_overlap": 0.06316954460047189,
+      "images_found_by_type": {
+        "color": "9 of 9",
+        "cut": "9 of 9",
+        "fold": "8 of 8",
+        "glue": "9 of 9",
+        "poke": "9 of 9"
+      }
+    },
+    "metal_nut": {
+      "threshold": 2.230733633041382,
+      "good_images": 11,
+      "good_with_box": 0,
+      "validation_images": 33,
+      "validation_with_box": 0,
+      "defective_images": 45,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 42,
+      "defects": 68,
+      "defects_found": 61,
+      "boxes": 53,
+      "boxes_right": 52,
+      "mean_overlap": 0.5311908530761482,
+      "images_found_by_type": {
+        "bent": "12 of 12",
+        "color": "11 of 11",
+        "flip": "11 of 11",
+        "scratch": "8 of 11"
+      }
+    },
+    "pill": {
+      "threshold": 2.00180983543396,
+      "good_images": 13,
+      "good_with_box": 0,
+      "validation_images": 40,
+      "validation_with_box": 1,
+      "defective_images": 68,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 40,
+      "defects": 111,
+      "defects_found": 58,
+      "boxes": 44,
+      "boxes_right": 43,
+      "mean_overlap": 0.23252930524994725,
+      "images_found_by_type": {
+        "color": "6 of 12",
+        "combined": "6 of 8",
+        "contamination": "6 of 10",
+        "crack": "3 of 13",
+        "faulty_imprint": "6 of 9",
+        "pill_type": "4 of 4",
+        "scratch": "9 of 12"
+      }
+    },
+    "screw": {
+      "threshold": 1.5300841331481934,
+      "good_images": 20,
+      "good_with_box": 1,
+      "validation_images": 48,
+      "validation_with_box": 1,
+      "defective_images": 58,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 44,
+      "defects": 66,
+      "defects_found": 48,
+      "boxes": 63,
+      "boxes_right": 45,
+      "mean_overlap": 0.16153613890338267,
+      "images_found_by_type": {
+        "manipulated_front": "7 of 12",
+        "scratch_head": "9 of 12",
+        "scratch_neck": "11 of 12",
+        "thread_side": "6 of 11",
+        "thread_top": "11 of 11"
+      }
+    },
+    "tile": {
+      "threshold": 2.016214370727539,
+      "good_images": 16,
+      "good_with_box": 0,
+      "validation_images": 34,
+      "validation_with_box": 0,
+      "defective_images": 41,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 39,
+      "defects": 44,
+      "defects_found": 40,
+      "boxes": 39,
+      "boxes_right": 39,
+      "mean_overlap": 0.4558091954393935,
+      "images_found_by_type": {
+        "crack": "8 of 8",
+        "glue_strip": "9 of 9",
+        "gray_stroke": "6 of 8",
+        "oil": "9 of 9",
+        "rough": "7 of 7"
+      }
+    },
+    "toothbrush": {
+      "threshold": 1.60941481590271,
+      "good_images": 6,
+      "good_with_box": 0,
+      "validation_images": 9,
+      "validation_with_box": 2,
+      "defective_images": 15,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 15,
+      "defects": 36,
+      "defects_found": 29,
+      "boxes": 25,
+      "boxes_right": 20,
+      "mean_overlap": 0.21039944813907965,
+      "images_found_by_type": {
+        "defective": "15 of 15"
+      }
+    },
+    "transistor": {
+      "threshold": 1.8466894626617432,
+      "good_images": 30,
+      "good_with_box": 1,
+      "validation_images": 31,
+      "validation_with_box": 0,
+      "defective_images": 20,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 20,
+      "defects": 22,
+      "defects_found": 22,
+      "boxes": 21,
+      "boxes_right": 21,
+      "mean_overlap": 0.42315063535075315,
+      "images_found_by_type": {
+        "bent_lead": "5 of 5",
+        "cut_lead": "5 of 5",
+        "damaged_case": "5 of 5",
+        "misplaced": "5 of 5"
+      }
+    },
+    "wood": {
+      "threshold": 2.013669013977051,
+      "good_images": 9,
+      "good_with_box": 0,
+      "validation_images": 37,
+      "validation_with_box": 0,
+      "defective_images": 29,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 28,
+      "defects": 79,
+      "defects_found": 68,
+      "boxes": 56,
+      "boxes_right": 55,
+      "mean_overlap": 0.2940420885553721,
+      "images_found_by_type": {
+        "color": "4 of 4",
+        "combined": "5 of 5",
+        "hole": "5 of 5",
+        "liquid": "5 of 5",
+        "scratch": "9 of 10"
+      }
+    },
+    "zipper": {
+      "threshold": 1.3099359273910522,
+      "good_images": 16,
+      "good_with_box": 0,
+      "validation_images": 36,
+      "validation_with_box": 0,
+      "defective_images": 58,
+      "defective_images_outside_crop": 0,
+      "defective_images_found": 57,
+      "defects": 86,
+      "defects_found": 83,
+      "boxes": 83,
+      "boxes_right": 73,
+      "mean_overlap": 0.28172847792895744,
+      "images_found_by_type": {
+        "broken_teeth": "9 of 9",
+        "combined": "8 of 8",
+        "fabric_border": "8 of 8",
+        "fabric_interior": "7 of 8",
+        "rough": "8 of 8",
+        "split_teeth": "9 of 9",
+        "squeezed_teeth": "8 of 8"
+      }
+    }
+  }
+}

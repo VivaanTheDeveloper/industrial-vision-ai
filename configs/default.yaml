@@ -27,5 +27,8 @@ splits:
   calibration_fraction: 0.50       # of the test set, by defect type; the rest is held out
   supervised_validation_fraction: 0.30   # of the calibration part; the classifier trains on the rest
 
+localisation:
+  min_area: 64   # drop marked areas smaller than one 8 x 8 patch, in pixels
+
 calibration:
   max_false_reject_rate: 0.05      # highest share of good parts we accept rejecting
