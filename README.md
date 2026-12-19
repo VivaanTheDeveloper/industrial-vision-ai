@@ -4,7 +4,8 @@ A visual inspection system that learns what good parts look like, rejects parts 
 shows where the suspicious region is.
 
 **Status:** in development. PatchCore works, is benchmarked, shows where defects are, and is compared
-with supervised models. The final test is done. ONNX export, API and dashboard are still to come.
+with supervised models. The final test is done, and the models run
+without PyTorch. A live demo, API and dashboard are still to come.
 
 ## Results
 
@@ -26,6 +27,22 @@ On held-out images that were used once. All thresholds and models were
 - **Not ready for every product.** Defects caught: `capsule` 66.1%, `pill` 69.9%, `screw` 72.1%.
 
 [All categories, defect types and models](results/final_test.md)
+
+### How fast is it?
+
+One image at a time on a laptop (11th Gen Intel Core i5-11400H, NVIDIA GeForce RTX 2050):
+
+| Runs with | Typical time (p50) | Slow cases (p95) | Images per second |
+|---|---|---|---|
+| PyTorch, GPU | 62.5 ms | 69.3 ms | 15.9 |
+| PyTorch, CPU | 316.3 ms | 341.4 ms | 3.2 |
+| ONNX Runtime, CPU | 239.5 ms | 261.1 ms | 4.2 |
+
+- **The exported model is the tested model.** On 841 calibration images it made the same decisions
+  as PyTorch. Scores and heatmaps differ by at most 0.00004 from PyTorch on the same CPU.
+  [Comparison](results/onnx_agreement.json)
+- **Most of the time goes into comparing patches**, not into the network: 166 of 240 ms with ONNX
+  Runtime. A smaller memory bank would be faster, but is not tested. [All steps](results/speed.md)
 
 ### Benchmark: comparable with published results
 
@@ -91,7 +108,7 @@ published ones. There are only 5 to 13 images per type.
 ## Plan
 
 - PatchCore anomaly detection, trained on defect-free images only, on the 15 MVTec AD categories
-- ONNX export, a simulated conveyor, a FastAPI service and a Streamlit dashboard
+- A simulated conveyor, a FastAPI service and a Streamlit dashboard
 
 ## Setup
 
@@ -111,6 +128,9 @@ Needs [uv](https://docs.astral.sh/uv/) and `make`.
 | `make compare-supervised` | Compare PatchCore with supervised models. Takes about 35 minutes |
 | `make calibrate` | Choose all thresholds and train the final classifiers |
 | `make final-test` | Test on the held-out images. Never overwrites the first result |
+| `make export` | Export the tested models to ONNX, for use without PyTorch |
+| `make check-onnx` | Check that the exported models give the same answers |
+| `make benchmark` | Measure the time per image |
 | `make eda` | Run the dataset notebook. The copy with pictures stays in `results/local/` |
 | `make test` | Run the tests |
 | `make lint` | Check code style |

@@ -3,10 +3,10 @@
 TORCH ?= gpu
 RUN = uv run --locked --extra $(TORCH)
 
-.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib train localise readme-figure compare-supervised calibrate rehearse final-test
+.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib train localise readme-figure compare-supervised calibrate rehearse final-test export check-onnx benchmark
 
 help:
-	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib, train, localise, readme-figure, compare-supervised, calibrate, rehearse, final-test
+	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib, train, localise, readme-figure, compare-supervised, calibrate, rehearse, final-test, export, check-onnx, benchmark
 
 setup:
 	uv sync --locked --extra $(TORCH)
@@ -91,3 +91,15 @@ rehearse:
 # The final test on the held-out images. Never overwrites an existing result.
 final-test:
 	$(RUN) python -m vision.final_test
+
+# Export the tested PatchCore models to ONNX, in models/onnx/.
+export:
+	$(RUN) python -m vision.models.export_onnx
+
+# Check that the exported models give the same answers as PyTorch.
+check-onnx:
+	$(RUN) python -m vision.onnx_agreement
+
+# Measure the time per image. Close other programs and plug in the laptop first.
+benchmark:
+	$(RUN) python -m vision.benchmark

@@ -1,0 +1,101 @@
+{
+  "category": "cable",
+  "images": 100,
+  "photo_size": [
+    1024,
+    1024
+  ],
+  "image_size": "224 x 224",
+  "bank_patches": 14974,
+  "bank_megabytes": 87.7,
+  "hardware": {
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logical_cores": 12,
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "system": "Windows-10-10.0.26300-SP0",
+    "torch": "2.14.1+cu126",
+    "torch_threads": 6,
+    "onnxruntime": "1.32.0"
+  },
+  "runtimes": {
+    "PyTorch, GPU": {
+      "p50_ms": 62.5,
+      "p95_ms": 69.3,
+      "fps": 15.9,
+      "steps_p50_ms": {
+        "preprocessing": 5.7,
+        "network": 10.2,
+        "search": 44.7,
+        "postprocessing": 1.5
+      }
+    },
+    "PyTorch, CPU": {
+      "p50_ms": 316.3,
+      "p95_ms": 341.4,
+      "fps": 3.2,
+      "steps_p50_ms": {
+        "preprocessing": 6.3,
+        "network": 94.2,
+        "search": 213.8,
+        "postprocessing": 2.0
+      }
+    },
+    "ONNX Runtime, CPU": {
+      "p50_ms": 239.5,
+      "p95_ms": 261.1,
+      "fps": 4.2,
+      "steps_p50_ms": {
+        "preprocessing": 7.9,
+        "network": 65.1,
+        "search": 165.8,
+        "postprocessing": 1.0
+      }
+    }
+  },
+  "bank_sizes": {
+    "1.0%": {
+      "p50_ms": 93.8,
+      "p95_ms": 122.9,
+      "fps": 10.4,
+      "steps_p50_ms": {
+        "preprocessing": 9.6,
+        "network": 65.5,
+        "search": 17.3,
+        "postprocessing": 1.4
+      }
+    },
+    "2.5%": {
+      "p50_ms": 118.5,
+      "p95_ms": 126.6,
+      "fps": 8.7,
+      "steps_p50_ms": {
+        "preprocessing": 9.0,
+        "network": 64.1,
+        "search": 44.0,
+        "postprocessing": 1.3
+      }
+    },
+    "5.0%": {
+      "p50_ms": 154.2,
+      "p95_ms": 173.2,
+      "fps": 6.5,
+      "steps_p50_ms": {
+        "preprocessing": 7.9,
+        "network": 63.1,
+        "search": 84.4,
+        "postprocessing": 1.2
+      }
+    },
+    "10.0%": {
+      "p50_ms": 234.3,
+      "p95_ms": 256.3,
+      "fps": 4.3,
+      "steps_p50_ms": {
+        "preprocessing": 7.1,
+        "network": 63.8,
+        "search": 164.4,
+        "postprocessing": 1.0
+      }
+    }
+  }
+}
