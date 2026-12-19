@@ -24,6 +24,19 @@ Needs [uv](https://docs.astral.sh/uv/) and `make`.
 | `make lint` | Check code style |
 | `make check-private` | Check that no private file, dataset image or weight is in the git history |
 
+## Learning notebooks
+
+Both use washers drawn in code, so they run without the dataset.
+
+- [`00_opencv_basics`](notebooks/00_opencv_basics.ipynb): find a scratch with classic image
+  processing, then see where that approach breaks
+- [`01_cv_tasks_overview`](notebooks/01_cv_tasks_overview.ipynb): classification, detection,
+  segmentation and anomaly detection on the same part
+
+Run `make notebooks` to execute them again.
+
+## Settings
+
 All settings are in [`configs/default.yaml`](configs/default.yaml).
 
 ## Licence

@@ -3,10 +3,10 @@
 TORCH ?= gpu
 RUN = uv run --locked --extra $(TORCH)
 
-.PHONY: help setup lint format test check-private gpu-check
+.PHONY: help setup lint format test check-private gpu-check notebooks
 
 help:
-	@echo Targets: setup, lint, format, test, check-private, gpu-check
+	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks
 
 setup:
 	uv sync --locked --extra $(TORCH)
@@ -29,3 +29,7 @@ check-private:
 # Show whether PyTorch can use the GPU.
 gpu-check:
 	$(RUN) python scripts/gpu_check.py
+
+# Re-run the learning notebooks in place. They use drawn images only, so their output may be committed.
+notebooks:
+	$(RUN) jupyter nbconvert --to notebook --execute --inplace notebooks/00_opencv_basics.ipynb notebooks/01_cv_tasks_overview.ipynb
