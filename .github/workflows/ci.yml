@@ -48,8 +48,12 @@ jobs:
         run: |
           test "$(docker compose exec -T api id -u)" = 1000
           test "$(docker compose exec -T dashboard id -u)" = 1000
-          ! docker compose exec -T api python -c "import torch"
-          ! docker compose exec -T api python -c "import streamlit"
+          # Not "! command": the shell would go on even if the package were there.
+          for package in torch streamlit; do
+            if docker compose exec -T api python -c "import $package" 2> /dev/null; then
+              echo "$package is in the API image"; exit 1
+            fi
+          done
           docker compose ps --format '{{.Name}} {{.Status}} {{.Ports}}'
           docker stats --no-stream --format '{{.Name}} {{.MemUsage}}'
       - name: The history survives new containers

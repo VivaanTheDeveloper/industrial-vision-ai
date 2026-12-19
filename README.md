@@ -4,8 +4,8 @@ A visual inspection system that learns what good parts look like, rejects parts 
 shows where the suspicious region is.
 
 **Status:** in development. PatchCore works, is benchmarked, shows where defects are, and is compared
-with supervised models. The final test is done, and there is a live demo, an API and a dashboard.
-Docker is still to come.
+with supervised models. The final test is done, and there is a live demo, an API and a dashboard,
+also as Docker images.
 
 ## Results
 
@@ -105,11 +105,6 @@ and tested on held-out images of exactly that type: 15 types in `cable`, `metal_
 Supervised models learn from part of MVTec's test set, so these numbers are not comparable with
 published ones. There are only 5 to 13 images per type.
 
-## Plan
-
-- PatchCore anomaly detection, trained on defect-free images only, on the 15 MVTec AD categories
-- Docker images for the API and the dashboard
-
 ## Setup
 
 Needs [uv](https://docs.astral.sh/uv/) and `make`.
@@ -134,6 +129,8 @@ Needs [uv](https://docs.astral.sh/uv/) and `make`.
 | `make conveyor` | Watch the model inspect parts. Add `CATEGORY=transistor RATE=3` to change it |
 | `make serve` | Start the API at http://localhost:8000/docs |
 | `make dashboard` | Start the dashboard at http://localhost:8501. The API must run already |
+| `make demo-model` | Train a small model on drawn washers. Needs no dataset |
+| `make smoke-test` | Check the running Docker demo |
 | `make eda` | Run the dataset notebook. The copy with pictures stays in `results/local/` |
 | `make test` | Run the tests |
 | `make lint` | Check code style |
@@ -173,6 +170,31 @@ PatchCore finds defects but cannot name them. For `metal_nut`, a second model su
 rejected parts. It is only a guess: in the final test it was right for 36 of 48 defects.
 
 There is no login, so both only accept connections from the same computer.
+
+## Docker
+
+**Without the dataset.** This trains a small model on washers drawn in code, in about a minute. It shows
+the system, not its accuracy on real parts.
+
+```
+make setup TORCH=cpu
+make demo-model TORCH=cpu
+docker compose -f docker-compose.yml -f docker-compose.demo.yml up --build
+```
+
+**With the MVTec models.** Build and export them first (`make train`, `make export`), then run
+`docker compose up --build`.
+
+The dashboard is at http://localhost:8501 and the API at http://localhost:8000/docs.
+
+- The images hold no models, no dataset images and no PyTorch. Models and data are connected as
+  read-only folders
+- Both programs run as an ordinary user and cannot change their own files
+- Only your own computer can connect
+- The history stays when containers are removed. `docker compose down --volumes` deletes it
+
+GitHub Actions builds both images after every push, starts the demo from a fresh clone, inspects all
+drawn samples and opens every dashboard page.
 
 ## Learning notebooks
 
