@@ -78,6 +78,23 @@ class SplitConfig(_Section):
     supervised_validation_fraction: Fraction
 
 
+class SupervisedConfig(_Section):
+    """The fine-tuned classifier. Like PatchCore's, these settings are fixed beforehand."""
+
+    backbone: str
+    weights: str | None  # None means random weights, for tests
+    steps: int = Field(gt=0)
+    batch_size: int = Field(gt=0)
+    learning_rate: float = Field(gt=0)
+    weight_decay: float = Field(ge=0)
+    max_rotation_degrees: float = Field(ge=0, lt=5)  # more would show the edge of the photo
+    max_shift: float = Field(ge=0, lt=0.03)
+    max_brightness_change: float = Field(ge=0, lt=1)
+    max_contrast_change: float = Field(ge=0, lt=1)
+    quarter_turn_categories: tuple[str, ...]
+    type_naming_categories: tuple[str, ...]
+
+
 class LocalisationConfig(_Section):
     """How anomaly maps become boxes."""
 
@@ -98,6 +115,7 @@ class Config(_Section):
     image: ImageConfig
     patchcore: PatchCoreConfig
     splits: SplitConfig
+    supervised: SupervisedConfig
     localisation: LocalisationConfig
     calibration: CalibrationConfig
 

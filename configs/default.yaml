@@ -27,6 +27,20 @@ splits:
   calibration_fraction: 0.50       # of the test set, by defect type; the rest is held out
   supervised_validation_fraction: 0.30   # of the calibration part; the classifier trains on the rest
 
+supervised:
+  backbone: resnet18
+  weights: IMAGENET1K_V1
+  steps: 300               # fixed, because there are too few defects to choose the best moment
+  batch_size: 32
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  max_rotation_degrees: 3
+  max_shift: 0.02          # share of the image side
+  max_brightness_change: 0.2
+  max_contrast_change: 0.2
+  quarter_turn_categories: [metal_nut]   # parts that lie in any direction
+  type_naming_categories: [metal_nut]    # the others have too few images per defect type
+
 localisation:
   min_area: 64   # drop marked areas smaller than one 8 x 8 patch, in pixels
 

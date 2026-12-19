@@ -1,0 +1,796 @@
+{
+  "settings": {
+    "seed": 42,
+    "image": {
+      "resize": 256,
+      "crop": 224
+    },
+    "patchcore": {
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V1",
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "neighbourhood": 3,
+      "coreset_ratio": 0.1,
+      "projection_size": 128,
+      "smoothing_sigma": 4.0
+    },
+    "supervised": {
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "steps": 300,
+      "batch_size": 32,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.01,
+      "max_rotation_degrees": 3.0,
+      "max_shift": 0.02,
+      "max_brightness_change": 0.2,
+      "max_contrast_change": 0.2,
+      "quarter_turn_categories": [
+        "metal_nut"
+      ],
+      "type_naming_categories": [
+        "metal_nut"
+      ]
+    },
+    "calibration": {
+      "max_false_reject_rate": 0.05
+    }
+  },
+  "categories": {
+    "cable": {
+      "seen": {
+        "baseline": {
+          "image_auroc": 0.81,
+          "defects": 45,
+          "defects_caught": 27,
+          "good_parts": 29,
+          "good_parts_rejected": 2
+        },
+        "finetuned": {
+          "image_auroc": 0.977,
+          "defects": 45,
+          "defects_caught": 42,
+          "good_parts": 29,
+          "good_parts_rejected": 1
+        },
+        "logistic": {
+          "image_auroc": 0.8897,
+          "defects": 45,
+          "defects_caught": 29,
+          "good_parts": 29,
+          "good_parts_rejected": 2
+        },
+        "patchcore": {
+          "image_auroc": 0.9954,
+          "defects": 45,
+          "defects_caught": 44,
+          "good_parts": 29,
+          "good_parts_rejected": 1
+        },
+        "trivial": {
+          "image_auroc": 0.6,
+          "defects": 45,
+          "defects_caught": 16,
+          "good_parts": 29,
+          "good_parts_rejected": 8
+        }
+      },
+      "unseen": {
+        "bent_wire": {
+          "images": 6,
+          "trivial": {
+            "caught_when_seen": 0.3333,
+            "caught_when_unseen": 0.0,
+            "good_parts_rejected": 0.2222,
+            "auroc_when_unseen": 0.213
+          },
+          "baseline": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.9815
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 0.8333,
+            "caught_when_unseen": 0.8333,
+            "good_parts_rejected": 0.1667,
+            "auroc_when_unseen": 0.9722
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.0,
+            "auroc_when_unseen": 1.0
+          }
+        },
+        "cable_swap": {
+          "images": 6,
+          "trivial": {
+            "caught_when_seen": 0.0,
+            "caught_when_unseen": 0.0,
+            "good_parts_rejected": 0.1667,
+            "auroc_when_unseen": 0.4074
+          },
+          "baseline": {
+            "caught_when_seen": 0.3333,
+            "caught_when_unseen": 0.3333,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.8148
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 0.3333,
+            "caught_when_unseen": 0.0,
+            "good_parts_rejected": 0.1111,
+            "auroc_when_unseen": 0.5648
+          },
+          "finetuned": {
+            "caught_when_seen": 0.8333,
+            "caught_when_unseen": 0.4444,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.8519
+          }
+        },
+        "combined": {
+          "images": 5,
+          "trivial": {
+            "caught_when_seen": 0.2,
+            "caught_when_unseen": 0.2,
+            "good_parts_rejected": 0.1667,
+            "auroc_when_unseen": 0.6778
+          },
+          "baseline": {
+            "caught_when_seen": 0.8,
+            "caught_when_unseen": 0.8,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.8778
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 0.8,
+            "good_parts_rejected": 0.1667,
+            "auroc_when_unseen": 0.9333
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.1111,
+            "auroc_when_unseen": 1.0
+          }
+        },
+        "cut_inner_insulation": {
+          "images": 7,
+          "trivial": {
+            "caught_when_seen": 0.1429,
+            "caught_when_unseen": 0.0,
+            "good_parts_rejected": 0.1667,
+            "auroc_when_unseen": 0.3889
+          },
+          "baseline": {
+            "caught_when_seen": 0.7143,
+            "caught_when_unseen": 0.7143,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.8889
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 0.7143,
+            "caught_when_unseen": 0.381,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.8175
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.1111,
+            "auroc_when_unseen": 1.0
+          }
+        },
+        "cut_outer_insulation": {
+          "images": 5,
+          "trivial": {
+            "caught_when_seen": 0.6,
+            "caught_when_unseen": 0.0667,
+            "good_parts_rejected": 0.2222,
+            "auroc_when_unseen": 0.3778
+          },
+          "baseline": {
+            "caught_when_seen": 0.4,
+            "caught_when_unseen": 0.4,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.8
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 0.6,
+            "caught_when_unseen": 0.2667,
+            "good_parts_rejected": 0.2222,
+            "auroc_when_unseen": 0.4667
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 0.5333,
+            "good_parts_rejected": 0.0,
+            "auroc_when_unseen": 0.9222
+          }
+        },
+        "missing_cable": {
+          "images": 6,
+          "trivial": {
+            "caught_when_seen": 0.8333,
+            "caught_when_unseen": 0.5,
+            "good_parts_rejected": 0.1667,
+            "auroc_when_unseen": 0.5463
+          },
+          "baseline": {
+            "caught_when_seen": 0.8333,
+            "caught_when_unseen": 0.8333,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.963
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 0.7778,
+            "good_parts_rejected": 0.2222,
+            "auroc_when_unseen": 0.9259
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.1111,
+            "auroc_when_unseen": 0.9907
+          }
+        },
+        "missing_wire": {
+          "images": 5,
+          "trivial": {
+            "caught_when_seen": 0.6,
+            "caught_when_unseen": 0.6667,
+            "good_parts_rejected": 0.2222,
+            "auroc_when_unseen": 0.8333
+          },
+          "baseline": {
+            "caught_when_seen": 0.6,
+            "caught_when_unseen": 0.6,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.7778
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 0.4,
+            "caught_when_unseen": 0.0,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.4
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 0.9333,
+            "good_parts_rejected": 0.2222,
+            "auroc_when_unseen": 0.8889
+          }
+        },
+        "poke_insulation": {
+          "images": 5,
+          "trivial": {
+            "caught_when_seen": 0.2,
+            "caught_when_unseen": 0.0,
+            "good_parts_rejected": 0.2222,
+            "auroc_when_unseen": 0.3
+          },
+          "baseline": {
+            "caught_when_seen": 0.0,
+            "caught_when_unseen": 0.0,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.5
+          },
+          "patchcore": {
+            "caught_when_seen": 0.8,
+            "caught_when_unseen": 0.8,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.9778
+          },
+          "logistic": {
+            "caught_when_seen": 0.2,
+            "caught_when_unseen": 0.0,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.6778
+          },
+          "finetuned": {
+            "caught_when_seen": 0.6,
+            "caught_when_unseen": 0.2667,
+            "good_parts_rejected": 0.0,
+            "auroc_when_unseen": 0.7667
+          }
+        }
+      }
+    },
+    "metal_nut": {
+      "seen": {
+        "baseline": {
+          "image_auroc": 0.7414,
+          "defects": 45,
+          "defects_caught": 16,
+          "good_parts": 11,
+          "good_parts_rejected": 1
+        },
+        "finetuned": {
+          "image_auroc": 1.0,
+          "defects": 45,
+          "defects_caught": 45,
+          "good_parts": 11,
+          "good_parts_rejected": 0
+        },
+        "logistic": {
+          "image_auroc": 0.9596,
+          "defects": 45,
+          "defects_caught": 37,
+          "good_parts": 11,
+          "good_parts_rejected": 1
+        },
+        "patchcore": {
+          "image_auroc": 0.9939,
+          "defects": 45,
+          "defects_caught": 45,
+          "good_parts": 11,
+          "good_parts_rejected": 1
+        },
+        "trivial": {
+          "image_auroc": 0.7717,
+          "defects": 45,
+          "defects_caught": 41,
+          "good_parts": 11,
+          "good_parts_rejected": 6
+        }
+      },
+      "unseen": {
+        "bent": {
+          "images": 12,
+          "trivial": {
+            "caught_when_seen": 0.9167,
+            "caught_when_unseen": 0.8333,
+            "good_parts_rejected": 0.5714,
+            "auroc_when_unseen": 0.6389
+          },
+          "baseline": {
+            "caught_when_seen": 0.0833,
+            "caught_when_unseen": 0.0833,
+            "good_parts_rejected": 0.1429,
+            "auroc_when_unseen": 0.5648
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.1429,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 0.8333,
+            "caught_when_unseen": 0.6111,
+            "good_parts_rejected": 0.0,
+            "auroc_when_unseen": 0.9583
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.0,
+            "auroc_when_unseen": 1.0
+          }
+        },
+        "color": {
+          "images": 11,
+          "trivial": {
+            "caught_when_seen": 0.9091,
+            "caught_when_unseen": 0.8485,
+            "good_parts_rejected": 0.5714,
+            "auroc_when_unseen": 0.601
+          },
+          "baseline": {
+            "caught_when_seen": 0.0909,
+            "caught_when_unseen": 0.0909,
+            "good_parts_rejected": 0.1429,
+            "auroc_when_unseen": 0.5707
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.1429,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 0.7273,
+            "caught_when_unseen": 0.3636,
+            "good_parts_rejected": 0.0,
+            "auroc_when_unseen": 0.9242
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 0.8788,
+            "good_parts_rejected": 0.0,
+            "auroc_when_unseen": 0.9848
+          }
+        },
+        "flip": {
+          "images": 11,
+          "trivial": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 0.9394,
+            "good_parts_rejected": 0.5714,
+            "auroc_when_unseen": 0.6515
+          },
+          "baseline": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.1429,
+            "auroc_when_unseen": 1.0
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.1429,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.0,
+            "auroc_when_unseen": 1.0
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.0,
+            "auroc_when_unseen": 1.0
+          }
+        },
+        "scratch": {
+          "images": 11,
+          "trivial": {
+            "caught_when_seen": 0.8182,
+            "caught_when_unseen": 0.6667,
+            "good_parts_rejected": 0.5714,
+            "auroc_when_unseen": 0.4495
+          },
+          "baseline": {
+            "caught_when_seen": 0.2727,
+            "caught_when_unseen": 0.2727,
+            "good_parts_rejected": 0.1429,
+            "auroc_when_unseen": 0.6313
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.1429,
+            "auroc_when_unseen": 0.9545
+          },
+          "logistic": {
+            "caught_when_seen": 0.7273,
+            "caught_when_unseen": 0.5758,
+            "good_parts_rejected": 0.1429,
+            "auroc_when_unseen": 0.899
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 0.9091,
+            "good_parts_rejected": 0.1429,
+            "auroc_when_unseen": 0.9545
+          }
+        }
+      }
+    },
+    "transistor": {
+      "seen": {
+        "baseline": {
+          "image_auroc": 0.8967,
+          "defects": 20,
+          "defects_caught": 15,
+          "good_parts": 30,
+          "good_parts_rejected": 4
+        },
+        "finetuned": {
+          "image_auroc": 0.98,
+          "defects": 20,
+          "defects_caught": 20,
+          "good_parts": 30,
+          "good_parts_rejected": 7
+        },
+        "logistic": {
+          "image_auroc": 0.8917,
+          "defects": 20,
+          "defects_caught": 18,
+          "good_parts": 30,
+          "good_parts_rejected": 7
+        },
+        "patchcore": {
+          "image_auroc": 1.0,
+          "defects": 20,
+          "defects_caught": 20,
+          "good_parts": 30,
+          "good_parts_rejected": 9
+        },
+        "trivial": {
+          "image_auroc": 0.655,
+          "defects": 20,
+          "defects_caught": 5,
+          "good_parts": 30,
+          "good_parts_rejected": 1
+        }
+      },
+      "unseen": {
+        "bent_lead": {
+          "images": 5,
+          "trivial": {
+            "caught_when_seen": 0.6,
+            "caught_when_unseen": 0.2667,
+            "good_parts_rejected": 0.0,
+            "auroc_when_unseen": 0.6889
+          },
+          "baseline": {
+            "caught_when_seen": 0.6,
+            "caught_when_unseen": 0.6,
+            "good_parts_rejected": 0.1111,
+            "auroc_when_unseen": 0.9
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.4444,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 0.8,
+            "caught_when_unseen": 0.6667,
+            "good_parts_rejected": 0.3889,
+            "auroc_when_unseen": 0.6778
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 0.6,
+            "good_parts_rejected": 0.3333,
+            "auroc_when_unseen": 0.7111
+          }
+        },
+        "cut_lead": {
+          "images": 5,
+          "trivial": {
+            "caught_when_seen": 0.0,
+            "caught_when_unseen": 0.2,
+            "good_parts_rejected": 0.2222,
+            "auroc_when_unseen": 0.5333
+          },
+          "baseline": {
+            "caught_when_seen": 0.8,
+            "caught_when_unseen": 0.8,
+            "good_parts_rejected": 0.1111,
+            "auroc_when_unseen": 0.9222
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.4444,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 0.8667,
+            "good_parts_rejected": 0.3889,
+            "auroc_when_unseen": 0.8889
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 0.9333,
+            "good_parts_rejected": 0.3333,
+            "auroc_when_unseen": 0.8667
+          }
+        },
+        "damaged_case": {
+          "images": 5,
+          "trivial": {
+            "caught_when_seen": 0.2,
+            "caught_when_unseen": 0.2,
+            "good_parts_rejected": 0.0556,
+            "auroc_when_unseen": 0.5667
+          },
+          "baseline": {
+            "caught_when_seen": 0.6,
+            "caught_when_unseen": 0.6,
+            "good_parts_rejected": 0.1111,
+            "auroc_when_unseen": 0.7778
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.4444,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 0.8,
+            "caught_when_unseen": 0.6,
+            "good_parts_rejected": 0.2222,
+            "auroc_when_unseen": 0.7556
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 0.6667,
+            "good_parts_rejected": 0.2778,
+            "auroc_when_unseen": 0.7889
+          }
+        },
+        "misplaced": {
+          "images": 5,
+          "trivial": {
+            "caught_when_seen": 0.2,
+            "caught_when_unseen": 0.5333,
+            "good_parts_rejected": 0.1111,
+            "auroc_when_unseen": 0.6
+          },
+          "baseline": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.1111,
+            "auroc_when_unseen": 1.0
+          },
+          "patchcore": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.4444,
+            "auroc_when_unseen": 1.0
+          },
+          "logistic": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 0.8,
+            "good_parts_rejected": 0.2778,
+            "auroc_when_unseen": 0.8667
+          },
+          "finetuned": {
+            "caught_when_seen": 1.0,
+            "caught_when_unseen": 1.0,
+            "good_parts_rejected": 0.5,
+            "auroc_when_unseen": 0.9556
+          }
+        }
+      }
+    }
+  },
+  "average_unseen": {
+    "trivial": {
+      "caught_when_seen": 0.4902,
+      "caught_when_unseen": 0.3814,
+      "good_parts_rejected": 0.2709,
+      "auroc_when_unseen": 0.5198
+    },
+    "baseline": {
+      "caught_when_seen": 0.5552,
+      "caught_when_unseen": 0.5552,
+      "good_parts_rejected": 0.0937,
+      "auroc_when_unseen": 0.8062
+    },
+    "patchcore": {
+      "caught_when_seen": 0.9867,
+      "caught_when_unseen": 0.9867,
+      "good_parts_rejected": 0.1826,
+      "auroc_when_unseen": 0.9955
+    },
+    "logistic": {
+      "caught_when_seen": 0.7313,
+      "caught_when_unseen": 0.5162,
+      "good_parts_rejected": 0.154,
+      "auroc_when_unseen": 0.7864
+    },
+    "finetuned": {
+      "caught_when_seen": 0.9622,
+      "caught_when_unseen": 0.811,
+      "good_parts_rejected": 0.1392,
+      "auroc_when_unseen": 0.9121
+    }
+  },
+  "type_names": {
+    "metal_nut": {
+      "images": 45,
+      "types": [
+        "bent",
+        "color",
+        "flip",
+        "scratch"
+      ],
+      "logistic": {
+        "correct": 33,
+        "confusion_rows_are_true": [
+          [
+            8,
+            1,
+            0,
+            3
+          ],
+          [
+            1,
+            7,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            7
+          ]
+        ]
+      },
+      "finetuned": {
+        "correct": 37,
+        "confusion_rows_are_true": [
+          [
+            11,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            2,
+            3,
+            0,
+            6
+          ]
+        ]
+      }
+    }
+  }
+}

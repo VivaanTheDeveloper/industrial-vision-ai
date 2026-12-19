@@ -3,10 +3,10 @@
 TORCH ?= gpu
 RUN = uv run --locked --extra $(TORCH)
 
-.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib train localise readme-figure
+.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib train localise readme-figure compare-supervised
 
 help:
-	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib, train, localise, readme-figure
+	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib, train, localise, readme-figure, compare-supervised
 
 setup:
 	uv sync --locked --extra $(TORCH)
@@ -75,3 +75,7 @@ localise:
 # Draw the README example. It uses washers drawn in code, so it may be published.
 readme-figure:
 	$(RUN) python scripts/draw_readme_figure.py
+
+# Compare PatchCore with supervised models on the focus categories. Run `make train` first.
+compare-supervised:
+	$(RUN) python -m vision.supervised_comparison
