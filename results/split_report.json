@@ -1,0 +1,442 @@
+{
+  "seed": 42,
+  "splits_sha256": "72f643fa9deee7abab1c3f07f0dc9bcdd023ac9e116c6400c5fcaf6a8f7ddc04",
+  "leaks": [],
+  "same_part_pairs": 162,
+  "same_part_pairs_across_mvtec_train_and_test": {
+    "tile": 19,
+    "leather": 6
+  },
+  "parts": {
+    "bottle": {
+      "calibration": {
+        "broken_large": 10,
+        "broken_small": 11,
+        "contamination": 10,
+        "good": 10
+      },
+      "fit": {
+        "good": 178
+      },
+      "held_out": {
+        "broken_large": 10,
+        "broken_small": 11,
+        "contamination": 11,
+        "good": 10
+      },
+      "validation": {
+        "good": 31
+      }
+    },
+    "cable": {
+      "calibration": {
+        "bent_wire": 6,
+        "cable_swap": 6,
+        "combined": 5,
+        "cut_inner_insulation": 7,
+        "cut_outer_insulation": 5,
+        "good": 29,
+        "missing_cable": 6,
+        "missing_wire": 5,
+        "poke_insulation": 5
+      },
+      "fit": {
+        "good": 191
+      },
+      "held_out": {
+        "bent_wire": 7,
+        "cable_swap": 6,
+        "combined": 6,
+        "cut_inner_insulation": 7,
+        "cut_outer_insulation": 5,
+        "good": 29,
+        "missing_cable": 6,
+        "missing_wire": 5,
+        "poke_insulation": 5
+      },
+      "validation": {
+        "good": 33
+      }
+    },
+    "capsule": {
+      "calibration": {
+        "crack": 11,
+        "faulty_imprint": 11,
+        "good": 11,
+        "poke": 10,
+        "scratch": 11,
+        "squeeze": 10
+      },
+      "fit": {
+        "good": 187
+      },
+      "held_out": {
+        "crack": 12,
+        "faulty_imprint": 11,
+        "good": 12,
+        "poke": 11,
+        "scratch": 12,
+        "squeeze": 10
+      },
+      "validation": {
+        "good": 32
+      }
+    },
+    "carpet": {
+      "calibration": {
+        "color": 9,
+        "cut": 8,
+        "good": 14,
+        "hole": 8,
+        "metal_contamination": 8,
+        "thread": 9
+      },
+      "fit": {
+        "good": 238
+      },
+      "held_out": {
+        "color": 10,
+        "cut": 9,
+        "good": 14,
+        "hole": 9,
+        "metal_contamination": 9,
+        "thread": 10
+      },
+      "validation": {
+        "good": 42
+      }
+    },
+    "grid": {
+      "calibration": {
+        "bent": 6,
+        "broken": 6,
+        "glue": 5,
+        "good": 10,
+        "metal_contamination": 5,
+        "thread": 5
+      },
+      "fit": {
+        "good": 225
+      },
+      "held_out": {
+        "bent": 6,
+        "broken": 6,
+        "glue": 6,
+        "good": 11,
+        "metal_contamination": 6,
+        "thread": 6
+      },
+      "validation": {
+        "good": 39
+      }
+    },
+    "hazelnut": {
+      "calibration": {
+        "crack": 9,
+        "cut": 8,
+        "good": 20,
+        "hole": 9,
+        "print": 8
+      },
+      "fit": {
+        "good": 333
+      },
+      "held_out": {
+        "crack": 9,
+        "cut": 9,
+        "good": 20,
+        "hole": 9,
+        "print": 9
+      },
+      "validation": {
+        "good": 58
+      }
+    },
+    "leather": {
+      "calibration": {
+        "color": 9,
+        "cut": 9,
+        "fold": 8,
+        "glue": 9,
+        "good": 16,
+        "poke": 9
+      },
+      "fit": {
+        "good": 209
+      },
+      "held_out": {
+        "color": 10,
+        "cut": 10,
+        "fold": 9,
+        "glue": 10,
+        "good": 16,
+        "poke": 9
+      },
+      "validation": {
+        "good": 36
+      }
+    },
+    "metal_nut": {
+      "calibration": {
+        "bent": 12,
+        "color": 11,
+        "flip": 11,
+        "good": 11,
+        "scratch": 11
+      },
+      "fit": {
+        "good": 187
+      },
+      "held_out": {
+        "bent": 13,
+        "color": 11,
+        "flip": 12,
+        "good": 11,
+        "scratch": 12
+      },
+      "validation": {
+        "good": 33
+      }
+    },
+    "pill": {
+      "calibration": {
+        "color": 12,
+        "combined": 8,
+        "contamination": 10,
+        "crack": 13,
+        "faulty_imprint": 9,
+        "good": 13,
+        "pill_type": 4,
+        "scratch": 12
+      },
+      "fit": {
+        "good": 227
+      },
+      "held_out": {
+        "color": 13,
+        "combined": 9,
+        "contamination": 11,
+        "crack": 13,
+        "faulty_imprint": 10,
+        "good": 13,
+        "pill_type": 5,
+        "scratch": 12
+      },
+      "validation": {
+        "good": 40
+      }
+    },
+    "screw": {
+      "calibration": {
+        "good": 20,
+        "manipulated_front": 12,
+        "scratch_head": 12,
+        "scratch_neck": 12,
+        "thread_side": 11,
+        "thread_top": 11
+      },
+      "fit": {
+        "good": 272
+      },
+      "held_out": {
+        "good": 21,
+        "manipulated_front": 12,
+        "scratch_head": 12,
+        "scratch_neck": 13,
+        "thread_side": 12,
+        "thread_top": 12
+      },
+      "validation": {
+        "good": 48
+      }
+    },
+    "tile": {
+      "calibration": {
+        "crack": 8,
+        "glue_strip": 9,
+        "good": 16,
+        "gray_stroke": 8,
+        "oil": 9,
+        "rough": 7
+      },
+      "fit": {
+        "good": 196
+      },
+      "held_out": {
+        "crack": 9,
+        "glue_strip": 9,
+        "good": 17,
+        "gray_stroke": 8,
+        "oil": 9,
+        "rough": 8
+      },
+      "validation": {
+        "good": 34
+      }
+    },
+    "toothbrush": {
+      "calibration": {
+        "defective": 15,
+        "good": 6
+      },
+      "fit": {
+        "good": 51
+      },
+      "held_out": {
+        "defective": 15,
+        "good": 6
+      },
+      "validation": {
+        "good": 9
+      }
+    },
+    "transistor": {
+      "calibration": {
+        "bent_lead": 5,
+        "cut_lead": 5,
+        "damaged_case": 5,
+        "good": 30,
+        "misplaced": 5
+      },
+      "fit": {
+        "good": 182
+      },
+      "held_out": {
+        "bent_lead": 5,
+        "cut_lead": 5,
+        "damaged_case": 5,
+        "good": 30,
+        "misplaced": 5
+      },
+      "validation": {
+        "good": 31
+      }
+    },
+    "wood": {
+      "calibration": {
+        "color": 4,
+        "combined": 5,
+        "good": 9,
+        "hole": 5,
+        "liquid": 5,
+        "scratch": 10
+      },
+      "fit": {
+        "good": 210
+      },
+      "held_out": {
+        "color": 4,
+        "combined": 6,
+        "good": 10,
+        "hole": 5,
+        "liquid": 5,
+        "scratch": 11
+      },
+      "validation": {
+        "good": 37
+      }
+    },
+    "zipper": {
+      "calibration": {
+        "broken_teeth": 9,
+        "combined": 8,
+        "fabric_border": 8,
+        "fabric_interior": 8,
+        "good": 16,
+        "rough": 8,
+        "split_teeth": 9,
+        "squeezed_teeth": 8
+      },
+      "fit": {
+        "good": 204
+      },
+      "held_out": {
+        "broken_teeth": 10,
+        "combined": 8,
+        "fabric_border": 9,
+        "fabric_interior": 8,
+        "good": 16,
+        "rough": 9,
+        "split_teeth": 9,
+        "squeezed_teeth": 8
+      },
+      "validation": {
+        "good": 36
+      }
+    }
+  },
+  "supervised": {
+    "metal_nut": {
+      "held_out": {
+        "bent": 13,
+        "color": 11,
+        "flip": 12,
+        "good": 11,
+        "scratch": 12
+      },
+      "train": {
+        "bent": 9,
+        "color": 8,
+        "flip": 8,
+        "good": 195,
+        "scratch": 8
+      },
+      "validation": {
+        "bent": 3,
+        "color": 3,
+        "flip": 3,
+        "good": 36,
+        "scratch": 3
+      }
+    },
+    "screw": {
+      "held_out": {
+        "good": 21,
+        "manipulated_front": 12,
+        "scratch_head": 12,
+        "scratch_neck": 13,
+        "thread_side": 12,
+        "thread_top": 12
+      },
+      "train": {
+        "good": 286,
+        "manipulated_front": 9,
+        "scratch_head": 9,
+        "scratch_neck": 9,
+        "thread_side": 8,
+        "thread_top": 8
+      },
+      "validation": {
+        "good": 54,
+        "manipulated_front": 3,
+        "scratch_head": 3,
+        "scratch_neck": 3,
+        "thread_side": 3,
+        "thread_top": 3
+      }
+    },
+    "transistor": {
+      "held_out": {
+        "bent_lead": 5,
+        "cut_lead": 5,
+        "damaged_case": 5,
+        "good": 30,
+        "misplaced": 5
+      },
+      "train": {
+        "bent_lead": 4,
+        "cut_lead": 4,
+        "damaged_case": 4,
+        "good": 203,
+        "misplaced": 4
+      },
+      "validation": {
+        "bent_lead": 1,
+        "cut_lead": 1,
+        "damaged_case": 1,
+        "good": 40,
+        "misplaced": 1
+      }
+    }
+  }
+}

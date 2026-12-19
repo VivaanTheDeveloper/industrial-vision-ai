@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = PROJECT_ROOT / "configs" / "default.yaml"
 
-_DATA_PATHS = ("archive", "root", "manifest")
+_DATA_PATHS = ("archive", "root", "manifest", "splits", "same_part_pairs")
 
 Fraction = Annotated[float, Field(gt=0, lt=1)]
 LayerName = Literal["layer1", "layer2", "layer3", "layer4"]
@@ -34,6 +34,8 @@ class DataConfig(_Section):
     archive: Path
     root: Path
     manifest: Path
+    splits: Path
+    same_part_pairs: Path
     focus_categories: tuple[str, ...] = Field(min_length=1)
 
 
@@ -70,6 +72,7 @@ class SplitConfig(_Section):
 
     good_validation_fraction: Fraction
     calibration_fraction: Fraction
+    supervised_validation_fraction: Fraction
 
 
 class CalibrationConfig(_Section):

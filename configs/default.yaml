@@ -5,6 +5,8 @@ data:
   archive: data/raw/mvtec_anomaly_detection.tar.xz
   root: data/mvtec_ad
   manifest: data/manifest.csv
+  splits: data/splits.csv
+  same_part_pairs: configs/same_part_pairs.csv  # photos of the same part, kept in one split
   focus_categories: [metal_nut, screw, transistor]
 
 image:
@@ -19,7 +21,8 @@ patchcore:
 
 splits:
   good_validation_fraction: 0.15   # training good images kept out of the deployed memory bank
-  calibration_fraction: 0.50       # of the test set, stratified by defect type; the rest is held out
+  calibration_fraction: 0.50       # of the test set, by defect type; the rest is held out
+  supervised_validation_fraction: 0.30   # of the calibration part; the classifier trains on the rest
 
 calibration:
   max_false_reject_rate: 0.05      # highest share of good parts we accept rejecting
