@@ -3,10 +3,10 @@
 TORCH ?= gpu
 RUN = uv run --locked --extra $(TORCH)
 
-.PHONY: help setup lint format test check-private gpu-check notebooks
+.PHONY: help setup lint format test check-private gpu-check notebooks data eda
 
 help:
-	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks
+	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda
 
 setup:
 	uv sync --locked --extra $(TORCH)
@@ -33,3 +33,13 @@ gpu-check:
 # Re-run the learning notebooks in place. They use drawn images only, so their output may be committed.
 notebooks:
 	$(RUN) jupyter nbconvert --to notebook --execute --inplace notebooks/00_opencv_basics.ipynb notebooks/01_cv_tasks_overview.ipynb
+
+# Check and unpack the archive, list every image, then check the dataset. See data/README.md.
+data:
+	$(RUN) python -m vision.data.download
+	$(RUN) python -m vision.data.manifest
+	$(RUN) python -m vision.data.checks
+
+# Run the dataset notebook. The copy with MVTec images goes to results/local/, which git ignores.
+eda:
+	$(RUN) jupyter nbconvert --to notebook --execute --output-dir results/local notebooks/02_mvtec_eda.ipynb

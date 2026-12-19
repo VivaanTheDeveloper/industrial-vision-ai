@@ -2,7 +2,9 @@
 seed: 42
 
 data:
+  archive: data/raw/mvtec_anomaly_detection.tar.xz
   root: data/mvtec_ad
+  manifest: data/manifest.csv
   focus_categories: [metal_nut, screw, transistor]
 
 image:

@@ -16,6 +16,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = PROJECT_ROOT / "configs" / "default.yaml"
 
+_DATA_PATHS = ("archive", "root", "manifest")
+
 Fraction = Annotated[float, Field(gt=0, lt=1)]
 LayerName = Literal["layer1", "layer2", "layer3", "layer4"]
 
@@ -29,7 +31,9 @@ class _Section(BaseModel):
 class DataConfig(_Section):
     """Where the dataset is, and which categories the demo focuses on."""
 
+    archive: Path
     root: Path
+    manifest: Path
     focus_categories: tuple[str, ...] = Field(min_length=1)
 
 
@@ -89,7 +93,8 @@ def load_config(path: Path = DEFAULT_CONFIG) -> Config:
     """Read and check a YAML settings file. Relative data paths start at the project root."""
     config = Config.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
     # Joining with an absolute path returns that path, so absolute roots are left alone.
-    data = config.data.model_copy(update={"root": PROJECT_ROOT / config.data.root})
+    paths = {name: PROJECT_ROOT / getattr(config.data, name) for name in _DATA_PATHS}
+    data = config.data.model_copy(update=paths)
     return config.model_copy(update={"data": data})
 
 

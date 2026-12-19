@@ -1,0 +1,727 @@
+{
+  "expected": {
+    "categories": 15,
+    "images": 5354,
+    "test_images": 1725
+  },
+  "found": {
+    "categories": 15,
+    "images": 5354,
+    "test_images": 1725
+  },
+  "matches_expected": true,
+  "problems": [],
+  "duplicate_files": [],
+  "crop": {
+    "resize": 256,
+    "crop": 224
+  },
+  "categories": {
+    "bottle": {
+      "train_good": 209,
+      "test_good": 20,
+      "test_defect": 63,
+      "sizes": [
+        "900x900"
+      ],
+      "channels": [
+        3
+      ],
+      "defect_types": {
+        "broken_large": {
+          "images": 20,
+          "median_defect_share": 0.11867,
+          "mean_lost_to_crop": 0.0015,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "broken_small": {
+          "images": 22,
+          "median_defect_share": 0.02437,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "contamination": {
+          "images": 21,
+          "median_defect_share": 0.07248,
+          "mean_lost_to_crop": 0.0163,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "cable": {
+      "train_good": 224,
+      "test_good": 58,
+      "test_defect": 92,
+      "sizes": [
+        "1024x1024"
+      ],
+      "channels": [
+        3
+      ],
+      "defect_types": {
+        "bent_wire": {
+          "images": 13,
+          "median_defect_share": 0.03599,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "cable_swap": {
+          "images": 12,
+          "median_defect_share": 0.05818,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "combined": {
+          "images": 11,
+          "median_defect_share": 0.04766,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "cut_inner_insulation": {
+          "images": 14,
+          "median_defect_share": 0.03098,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "cut_outer_insulation": {
+          "images": 10,
+          "median_defect_share": 0.01255,
+          "mean_lost_to_crop": 0.0039,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "missing_cable": {
+          "images": 12,
+          "median_defect_share": 0.07397,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "missing_wire": {
+          "images": 10,
+          "median_defect_share": 0.01796,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "poke_insulation": {
+          "images": 10,
+          "median_defect_share": 0.02821,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "capsule": {
+      "train_good": 219,
+      "test_good": 23,
+      "test_defect": 109,
+      "sizes": [
+        "1000x1000"
+      ],
+      "channels": [
+        3
+      ],
+      "defect_types": {
+        "crack": {
+          "images": 23,
+          "median_defect_share": 0.00304,
+          "mean_lost_to_crop": 0.0019,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "faulty_imprint": {
+          "images": 22,
+          "median_defect_share": 0.00278,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "poke": {
+          "images": 21,
+          "median_defect_share": 0.00225,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "scratch": {
+          "images": 23,
+          "median_defect_share": 0.00635,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "squeeze": {
+          "images": 20,
+          "median_defect_share": 0.02758,
+          "mean_lost_to_crop": 0.0024,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "carpet": {
+      "train_good": 280,
+      "test_good": 28,
+      "test_defect": 89,
+      "sizes": [
+        "1024x1024"
+      ],
+      "channels": [
+        3
+      ],
+      "defect_types": {
+        "color": {
+          "images": 19,
+          "median_defect_share": 0.01571,
+          "mean_lost_to_crop": 0.0399,
+          "images_over_half_lost": 1,
+          "images_fully_lost": 0
+        },
+        "cut": {
+          "images": 17,
+          "median_defect_share": 0.04346,
+          "mean_lost_to_crop": 0.025,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "hole": {
+          "images": 17,
+          "median_defect_share": 0.01836,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "metal_contamination": {
+          "images": 17,
+          "median_defect_share": 0.0039,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "thread": {
+          "images": 19,
+          "median_defect_share": 0.00636,
+          "mean_lost_to_crop": 0.0586,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "grid": {
+      "train_good": 264,
+      "test_good": 21,
+      "test_defect": 57,
+      "sizes": [
+        "1024x1024"
+      ],
+      "channels": [
+        1
+      ],
+      "defect_types": {
+        "bent": {
+          "images": 12,
+          "median_defect_share": 0.00986,
+          "mean_lost_to_crop": 0.0647,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "broken": {
+          "images": 12,
+          "median_defect_share": 0.00508,
+          "mean_lost_to_crop": 0.0413,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "glue": {
+          "images": 11,
+          "median_defect_share": 0.00489,
+          "mean_lost_to_crop": 0.1493,
+          "images_over_half_lost": 1,
+          "images_fully_lost": 1
+        },
+        "metal_contamination": {
+          "images": 11,
+          "median_defect_share": 0.00405,
+          "mean_lost_to_crop": 0.0462,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "thread": {
+          "images": 11,
+          "median_defect_share": 0.01581,
+          "mean_lost_to_crop": 0.1079,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "hazelnut": {
+      "train_good": 391,
+      "test_good": 40,
+      "test_defect": 70,
+      "sizes": [
+        "1024x1024"
+      ],
+      "channels": [
+        3
+      ],
+      "defect_types": {
+        "crack": {
+          "images": 18,
+          "median_defect_share": 0.047,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "cut": {
+          "images": 17,
+          "median_defect_share": 0.00786,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "hole": {
+          "images": 18,
+          "median_defect_share": 0.01236,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "print": {
+          "images": 17,
+          "median_defect_share": 0.02436,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "leather": {
+      "train_good": 245,
+      "test_good": 32,
+      "test_defect": 92,
+      "sizes": [
+        "1024x1024"
+      ],
+      "channels": [
+        3
+      ],
+      "defect_types": {
+        "color": {
+          "images": 19,
+          "median_defect_share": 0.00248,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "cut": {
+          "images": 19,
+          "median_defect_share": 0.00379,
+          "mean_lost_to_crop": 0.0058,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "fold": {
+          "images": 17,
+          "median_defect_share": 0.01677,
+          "mean_lost_to_crop": 0.0412,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "glue": {
+          "images": 19,
+          "median_defect_share": 0.00673,
+          "mean_lost_to_crop": 0.0008,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "poke": {
+          "images": 18,
+          "median_defect_share": 0.00227,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "metal_nut": {
+      "train_good": 220,
+      "test_good": 22,
+      "test_defect": 93,
+      "sizes": [
+        "700x700"
+      ],
+      "channels": [
+        3
+      ],
+      "defect_types": {
+        "bent": {
+          "images": 25,
+          "median_defect_share": 0.01873,
+          "mean_lost_to_crop": 0.0371,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "color": {
+          "images": 22,
+          "median_defect_share": 0.0209,
+          "mean_lost_to_crop": 0.0015,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "flip": {
+          "images": 23,
+          "median_defect_share": 0.48173,
+          "mean_lost_to_crop": 0.004,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "scratch": {
+          "images": 23,
+          "median_defect_share": 0.05537,
+          "mean_lost_to_crop": 0.0007,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "pill": {
+      "train_good": 267,
+      "test_good": 26,
+      "test_defect": 141,
+      "sizes": [
+        "800x800"
+      ],
+      "channels": [
+        3
+      ],
+      "defect_types": {
+        "color": {
+          "images": 25,
+          "median_defect_share": 0.00173,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "combined": {
+          "images": 17,
+          "median_defect_share": 0.01488,
+          "mean_lost_to_crop": 0.0014,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "contamination": {
+          "images": 21,
+          "median_defect_share": 0.0089,
+          "mean_lost_to_crop": 0.0008,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "crack": {
+          "images": 26,
+          "median_defect_share": 0.00671,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "faulty_imprint": {
+          "images": 19,
+          "median_defect_share": 0.02293,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "pill_type": {
+          "images": 9,
+          "median_defect_share": 0.40871,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "scratch": {
+          "images": 24,
+          "median_defect_share": 0.01166,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "screw": {
+      "train_good": 320,
+      "test_good": 41,
+      "test_defect": 119,
+      "sizes": [
+        "1024x1024"
+      ],
+      "channels": [
+        1
+      ],
+      "defect_types": {
+        "manipulated_front": {
+          "images": 24,
+          "median_defect_share": 0.00299,
+          "mean_lost_to_crop": 0.1035,
+          "images_over_half_lost": 1,
+          "images_fully_lost": 0
+        },
+        "scratch_head": {
+          "images": 24,
+          "median_defect_share": 0.00248,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "scratch_neck": {
+          "images": 25,
+          "median_defect_share": 0.00305,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "thread_side": {
+          "images": 23,
+          "median_defect_share": 0.00259,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "thread_top": {
+          "images": 23,
+          "median_defect_share": 0.00517,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "tile": {
+      "train_good": 230,
+      "test_good": 33,
+      "test_defect": 84,
+      "sizes": [
+        "840x840"
+      ],
+      "channels": [
+        3
+      ],
+      "defect_types": {
+        "crack": {
+          "images": 17,
+          "median_defect_share": 0.02098,
+          "mean_lost_to_crop": 0.1262,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "glue_strip": {
+          "images": 18,
+          "median_defect_share": 0.09154,
+          "mean_lost_to_crop": 0.0518,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "gray_stroke": {
+          "images": 16,
+          "median_defect_share": 0.04244,
+          "mean_lost_to_crop": 0.2048,
+          "images_over_half_lost": 3,
+          "images_fully_lost": 0
+        },
+        "oil": {
+          "images": 18,
+          "median_defect_share": 0.14037,
+          "mean_lost_to_crop": 0.0231,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "rough": {
+          "images": 15,
+          "median_defect_share": 0.12365,
+          "mean_lost_to_crop": 0.2231,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "toothbrush": {
+      "train_good": 60,
+      "test_good": 12,
+      "test_defect": 30,
+      "sizes": [
+        "1024x1024"
+      ],
+      "channels": [
+        3
+      ],
+      "defect_types": {
+        "defective": {
+          "images": 30,
+          "median_defect_share": 0.01078,
+          "mean_lost_to_crop": 0.0122,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "transistor": {
+      "train_good": 213,
+      "test_good": 60,
+      "test_defect": 40,
+      "sizes": [
+        "1024x1024"
+      ],
+      "channels": [
+        3
+      ],
+      "defect_types": {
+        "bent_lead": {
+          "images": 10,
+          "median_defect_share": 0.01028,
+          "mean_lost_to_crop": 0.0768,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "cut_lead": {
+          "images": 10,
+          "median_defect_share": 0.0148,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "damaged_case": {
+          "images": 10,
+          "median_defect_share": 0.02307,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "misplaced": {
+          "images": 10,
+          "median_defect_share": 0.40455,
+          "mean_lost_to_crop": 0.0067,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "wood": {
+      "train_good": 247,
+      "test_good": 19,
+      "test_defect": 60,
+      "sizes": [
+        "1024x1024"
+      ],
+      "channels": [
+        3
+      ],
+      "defect_types": {
+        "color": {
+          "images": 8,
+          "median_defect_share": 0.02966,
+          "mean_lost_to_crop": 0.0,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "combined": {
+          "images": 11,
+          "median_defect_share": 0.04558,
+          "mean_lost_to_crop": 0.1372,
+          "images_over_half_lost": 1,
+          "images_fully_lost": 0
+        },
+        "hole": {
+          "images": 10,
+          "median_defect_share": 0.01035,
+          "mean_lost_to_crop": 0.0232,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "liquid": {
+          "images": 10,
+          "median_defect_share": 0.04793,
+          "mean_lost_to_crop": 0.0207,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "scratch": {
+          "images": 21,
+          "median_defect_share": 0.02755,
+          "mean_lost_to_crop": 0.0919,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    },
+    "zipper": {
+      "train_good": 240,
+      "test_good": 32,
+      "test_defect": 119,
+      "sizes": [
+        "1024x1024"
+      ],
+      "channels": [
+        1
+      ],
+      "defect_types": {
+        "broken_teeth": {
+          "images": 19,
+          "median_defect_share": 0.01504,
+          "mean_lost_to_crop": 0.0539,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "combined": {
+          "images": 16,
+          "median_defect_share": 0.03406,
+          "mean_lost_to_crop": 0.0231,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "fabric_border": {
+          "images": 17,
+          "median_defect_share": 0.01844,
+          "mean_lost_to_crop": 0.0601,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "fabric_interior": {
+          "images": 16,
+          "median_defect_share": 0.01976,
+          "mean_lost_to_crop": 0.0433,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "rough": {
+          "images": 17,
+          "median_defect_share": 0.04154,
+          "mean_lost_to_crop": 0.0422,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "split_teeth": {
+          "images": 18,
+          "median_defect_share": 0.03067,
+          "mean_lost_to_crop": 0.0074,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        },
+        "squeezed_teeth": {
+          "images": 16,
+          "median_defect_share": 0.01481,
+          "mean_lost_to_crop": 0.0137,
+          "images_over_half_lost": 0,
+          "images_fully_lost": 0
+        }
+      }
+    }
+  }
+}
