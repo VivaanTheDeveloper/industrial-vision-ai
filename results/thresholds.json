@@ -1,0 +1,179 @@
+{
+  "settings": {
+    "seed": 42,
+    "image": {
+      "resize": 256,
+      "crop": 224
+    },
+    "patchcore": {
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V1",
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "neighbourhood": 3,
+      "coreset_ratio": 0.1,
+      "projection_size": 128,
+      "smoothing_sigma": 4.0
+    },
+    "splits": {
+      "good_validation_fraction": 0.15,
+      "calibration_fraction": 0.5,
+      "supervised_validation_fraction": 0.3
+    },
+    "supervised": {
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "steps": 300,
+      "batch_size": 32,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.01,
+      "max_rotation_degrees": 3.0,
+      "max_shift": 0.02,
+      "max_brightness_change": 0.2,
+      "max_contrast_change": 0.2,
+      "quarter_turn_categories": [
+        "metal_nut"
+      ],
+      "type_naming_categories": [
+        "metal_nut"
+      ]
+    },
+    "localisation": {
+      "min_area": 64
+    },
+    "calibration": {
+      "max_false_reject_rate": 0.05
+    }
+  },
+  "splits_sha256": "01e5a1b383a2313d474ea8fdf3fa4c68c736f63d832f3b86fe68bbc4bc839f67",
+  "patchcore": {
+    "bottle": {
+      "image_threshold": 1.559399200439453,
+      "pixel_threshold": 1.4547221193313598,
+      "good_parts": 10,
+      "model_sha256": "2bc9905d0ab6b6b7b2feda0251d0e8908b78d93acf6110619172d8da715aa0f8"
+    },
+    "cable": {
+      "image_threshold": 2.4039185771942138,
+      "pixel_threshold": 2.2680392990112304,
+      "good_parts": 29,
+      "model_sha256": "e0450727158e804edcbfed2528532a1d1be6d334a4d02ba4f3db652e3e9aba64"
+    },
+    "capsule": {
+      "image_threshold": 1.6782824525833129,
+      "pixel_threshold": 1.5201928148269652,
+      "good_parts": 11,
+      "model_sha256": "093654dadbf0a7585775472f3ee71409fa44c45393a12a46c2048ca694cb47e6"
+    },
+    "carpet": {
+      "image_threshold": 1.8617116937637328,
+      "pixel_threshold": 1.7892964611053466,
+      "good_parts": 14,
+      "model_sha256": "4bba2bb8e6e742cbe6a15010bd74b312ad603d79b88d80f58a9d618fdea85696"
+    },
+    "grid": {
+      "image_threshold": 1.917944146156311,
+      "pixel_threshold": 1.830727292060852,
+      "good_parts": 10,
+      "model_sha256": "1d7df5f0205b62b43394070a2af0d7721106a2ad4122c0306a2a6e678f490d29"
+    },
+    "hazelnut": {
+      "image_threshold": 2.3405910263061522,
+      "pixel_threshold": 2.223790718078613,
+      "good_parts": 20,
+      "model_sha256": "a7c80ba664a1fef0e25a5187c8d8accbf6d09088ad5e8f58c3a7ebe6def9843d"
+    },
+    "leather": {
+      "image_threshold": 1.5181294212341307,
+      "pixel_threshold": 1.4445516595840453,
+      "good_parts": 16,
+      "model_sha256": "59d9c16762426095c80f6c803adf0b1f85284eb46b1d51ebaad172e7cc6df16d"
+    },
+    "metal_nut": {
+      "image_threshold": 2.355889392852783,
+      "pixel_threshold": 2.2317450771331786,
+      "good_parts": 11,
+      "model_sha256": "815cb6a75db80e1d3720a2173a533706a778aaa218e5ec302e76738e3e4cae20"
+    },
+    "pill": {
+      "image_threshold": 2.0666797885894774,
+      "pixel_threshold": 2.00277526473999,
+      "good_parts": 13,
+      "model_sha256": "48c44655319eb82b2662912c0e6ff6e913d7b37adeb1c4107c091028083c7262"
+    },
+    "screw": {
+      "image_threshold": 1.7187437543869017,
+      "pixel_threshold": 1.5310841331481932,
+      "good_parts": 20,
+      "model_sha256": "35cdf20e5ff4c334ac1e145ec67149a1a1ed596e9a233bedf31c7abb9fa627c9"
+    },
+    "tile": {
+      "image_threshold": 2.0726261863708495,
+      "pixel_threshold": 2.017214370727539,
+      "good_parts": 16,
+      "model_sha256": "703ab44a6c785d88f350d69248b2d9f49354c209b625fb106b68ae7a2beb0fc7"
+    },
+    "toothbrush": {
+      "image_threshold": 1.7039474973678588,
+      "pixel_threshold": 1.6103965768814086,
+      "good_parts": 6,
+      "model_sha256": "607442ba8ab6a57a01f57e5f9d3742aa497454274b4e2df4cf310b316eea18d7"
+    },
+    "transistor": {
+      "image_threshold": 1.9148023853302,
+      "pixel_threshold": 1.847689462661743,
+      "good_parts": 30,
+      "model_sha256": "f6330ff6c1840bdb6234c4ee049e448a2d6bf06dd8a9c16e8e8abd2a9981873a"
+    },
+    "wood": {
+      "image_threshold": 2.084554983139038,
+      "pixel_threshold": 2.014665199279785,
+      "good_parts": 9,
+      "model_sha256": "4090b8f6cc6a00a5021bed666342af548694c6c7f192e6f694f5d4e74e7d13bb"
+    },
+    "zipper": {
+      "image_threshold": 1.3970895538330077,
+      "pixel_threshold": 1.3109359273910521,
+      "good_parts": 16,
+      "model_sha256": "2a282c2bc3a704eb626a8e906c237402b18fe8387266d75c4354c28d889b924c"
+    }
+  },
+  "supervised": {
+    "cable": {
+      "thresholds": {
+        "baseline": 10.951961112976074,
+        "patchcore": 2.4039090404510497,
+        "trivial": 1.0824766303977587,
+        "logistic": -0.8315502872467041,
+        "finetuned": -4.408819602966308
+      },
+      "model_sha256": "89d5329f18ae8ecdcb8534899fa8d94ac5e441ca5a8668b2a6e213c4bceca344",
+      "linear_sha256": "b823822bcf066b6bc3c4d7ed58df6c95a0397cdf1d0bd603914baf3f76e7a961"
+    },
+    "metal_nut": {
+      "thresholds": {
+        "baseline": 8.813716484069824,
+        "patchcore": 2.3558710346221923,
+        "trivial": 0.2394872570607568,
+        "logistic": -0.8183376064300537,
+        "finetuned": -4.102377342224121
+      },
+      "model_sha256": "2064d0dcd44b0e49f86d65799e845fbe4e84301a96993bbb5fc923d3ffb7c703",
+      "linear_sha256": "83abbde85b0eec5c222e043ec0d653b4adfb50751b05fea53fc965f0c386c01b",
+      "types_model_sha256": "61ea446a925b0b5cfb8baaab4d7283da3f0d300cb5e192b5349a04924c5782da"
+    },
+    "transistor": {
+      "thresholds": {
+        "baseline": 8.167665077209472,
+        "patchcore": 1.9148023853302,
+        "trivial": 0.32874951333076996,
+        "logistic": -3.1868197193145753,
+        "finetuned": -5.214492248535156
+      },
+      "model_sha256": "9df5712a8f1025be3a8703737dc2f14a462a4c0b4e4a78a43acf71c2b3fc091e",
+      "linear_sha256": "cc457f563476f8a61fa0bc8e93f8a327a54c840e48cfef8571b36b27f09ad306"
+    }
+  }
+}

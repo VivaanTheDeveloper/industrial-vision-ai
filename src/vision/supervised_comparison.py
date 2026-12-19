@@ -17,6 +17,7 @@ learned from. False rejects are then counted on good calibration parts the model
 """
 
 import json
+from functools import cached_property
 
 import numpy as np
 import pandas as pd
@@ -26,6 +27,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from torch import nn
 
 from vision.calibration import score_threshold
 from vision.config import PROJECT_ROOT, Config, ImageConfig, load_config, seed_everything
@@ -108,10 +110,15 @@ class CategoryExperiment:
     """All models and images of one category."""
 
     def __init__(
-        self, rows: pd.DataFrame, pairs: pd.DataFrame, config: Config, device: str
+        self,
+        rows: pd.DataFrame,
+        pairs: pd.DataFrame,
+        config: Config,
+        device: str,
+        final_test: bool = False,
     ) -> None:
         """Prepare everything that does not change between runs."""
-        if rows["part"].eq("held_out").any():
+        if rows["part"].eq("held_out").any() and not final_test:
             raise ValueError("held-out images must not be used here")
         self.rows = rows.reset_index(drop=True)
         self.config = config
@@ -120,11 +127,15 @@ class CategoryExperiment:
         self.is_defect = (self.rows["label"] == "defect").to_numpy()
         self.is_validation = (self.rows["part"] == "validation").to_numpy()
         self.groups = part_groups(self.rows["path"], pairs)
-        self.folds = assign_folds(self.rows, self.groups, config.seed)
         self.pixels = load_pixels(self.rows, config)
         paths = [config.data.root / path for path in self.rows["path"]]
         self.trivial = pd.DataFrame([trivial_features(path) for path in paths])[FEATURES].to_numpy()
         self.embeddings, self.fixed_scores = self._score_anomaly_models()
+
+    @cached_property
+    def folds(self) -> np.ndarray:
+        """Return the cross-validation fold of every image. The final test does not need them."""
+        return assign_folds(self.rows, self.groups, self.config.seed)
 
     def _score_anomaly_models(self) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Run the models that never see a label. Their scores are the same in every run."""
@@ -147,13 +158,16 @@ class CategoryExperiment:
             "patchcore": torch.cat(scores).numpy(),
         }
 
-    def finetune(self, train: np.ndarray, labels: np.ndarray, seed: int) -> np.ndarray:
-        """Fine-tune on the chosen images and return the outputs for all images."""
+    def train_network(self, train: np.ndarray, labels: np.ndarray, seed: int) -> nn.Module:
+        """Fine-tune on the chosen images."""
         settings, crop = self.config.supervised, self.config.image.crop
         turns = self.category in settings.quarter_turn_categories
-        pixels = self.pixels[torch.from_numpy(train)]
-        model = fit_classifier(pixels, labels[train], settings, crop, turns, seed, self.device)
-        return predict(model, self.pixels, crop)
+        pixels = self.pixels[torch.tensor(train)]
+        return fit_classifier(pixels, labels[train], settings, crop, turns, seed, self.device)
+
+    def predict(self, network: nn.Module) -> np.ndarray:
+        """Return a network's raw outputs for all images."""
+        return predict(network.to(self.device), self.pixels, self.config.image.crop)
 
     def run(self, fold: int, left_out: str | None) -> pd.DataFrame:
         """Train the supervised models once, and judge all models on the same images."""
@@ -161,7 +175,7 @@ class CategoryExperiment:
         y = self.is_defect.astype(int)
         linear = logistic().fit(self.embeddings[train], y[train])
         simple = logistic(squares=True).fit(self.trivial[train], y[train])
-        outputs = self.finetune(train, y, self.config.seed + fold)
+        outputs = self.predict(self.train_network(train, y, self.config.seed + fold))
         scores = self.fixed_scores | {
             "trivial": simple.decision_function(self.trivial),
             "logistic": linear.decision_function(self.embeddings),
@@ -197,7 +211,7 @@ class CategoryExperiment:
             train = defects & (self.folds != fold)
             linear = logistic().fit(self.embeddings[train], labels[train])
             guesses["logistic"][test] = linear.predict(self.embeddings[test])
-            outputs = self.finetune(train, labels, self.config.seed + fold)
+            outputs = self.predict(self.train_network(train, labels, self.config.seed + fold))
             guesses["finetuned"][test] = outputs[test].argmax(axis=1)
         result = {"images": int(defects.sum()), "types": names.tolist()}
         for model, guess in guesses.items():

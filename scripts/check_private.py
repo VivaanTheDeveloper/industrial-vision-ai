@@ -14,8 +14,8 @@ PRIVATE_FOLDERS = {"private"}
 PUBLIC_ROOT_MARKDOWN = {"readme.md"}  # other notes in the top folder stay on the laptop
 PUBLIC_HIDDEN_FOLDERS = {".github", ".streamlit"}  # other hidden folders hold local settings
 WEIGHT_SUFFIXES = {
-    ".ckpt", ".data", ".db", ".faiss", ".npy", ".npz", ".onnx", ".pt", ".pth", ".safetensors",
-    ".sqlite", ".sqlite3",
+    ".ckpt", ".data", ".db", ".faiss", ".joblib", ".npy", ".npz", ".onnx", ".pt", ".pth",
+    ".safetensors", ".sqlite", ".sqlite3",
 }  # fmt: skip
 IMAGE_SUFFIXES = {".bmp", ".gif", ".jpeg", ".jpg", ".png", ".tif", ".tiff", ".webp"}
 PUBLIC_IMAGE_FOLDER = "docs/images/"  # only synthetic images and photos of our own object

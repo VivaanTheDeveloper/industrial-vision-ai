@@ -3,10 +3,10 @@
 TORCH ?= gpu
 RUN = uv run --locked --extra $(TORCH)
 
-.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib train localise readme-figure compare-supervised
+.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib train localise readme-figure compare-supervised calibrate rehearse final-test
 
 help:
-	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib, train, localise, readme-figure, compare-supervised
+	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib, train, localise, readme-figure, compare-supervised, calibrate, rehearse, final-test
 
 setup:
 	uv sync --locked --extra $(TORCH)
@@ -79,3 +79,15 @@ readme-figure:
 # Compare PatchCore with supervised models on the focus categories. Run `make train` first.
 compare-supervised:
 	$(RUN) python -m vision.supervised_comparison
+
+# Choose all thresholds and train the final classifiers. Commit the result before the final test.
+calibrate:
+	$(RUN) python -m vision.freeze
+
+# Run the final test on calibration images, to find mistakes without opening the held-out ones.
+rehearse:
+	$(RUN) python -m vision.final_test --rehearsal
+
+# The final test on the held-out images. Never overwrites an existing result.
+final-test:
+	$(RUN) python -m vision.final_test

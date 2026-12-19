@@ -28,6 +28,7 @@
 *.npy
 *.npz
 *.faiss
+*.joblib
 *.db
 *.sqlite
 *.sqlite3
