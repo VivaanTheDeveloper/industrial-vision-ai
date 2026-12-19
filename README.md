@@ -3,9 +3,36 @@
 A visual inspection system that learns what good parts look like, rejects parts that deviate, and
 shows where the suspicious region is.
 
-**Status:** in development. PatchCore works, is benchmarked, shows where defects are, and is compared
-with supervised models. The final test is done, and there is a live demo, an API and a dashboard,
-also as Docker images.
+![Washers pass one by one. Good ones are accepted, damaged ones rejected with a box and a heatmap](docs/images/live_demo.gif)
+
+*Washers drawn in code, inspected by a small demo model. The numbers below come from real photos.*
+
+- **Learns from good parts only**, with PatchCore, implemented here from the paper. No labelled defects needed
+- **Final test on unseen photos of 15 products:** 581 of 648 defects caught, 12 of 236 good parts rejected
+- **Finds new kinds of defects:** 98.3% caught on three products, against 75.7% for a classifier that had
+  not seen the type
+- **Runs without PyTorch or a GPU:** 4.2 images per second on a laptop CPU with ONNX Runtime
+- **Complete:** live view, API, dashboard with history, Docker, automatic tests
+
+**Try it without the dataset:** [Docker demo](#docker). **Details on the model:**
+[model card](models/model_card.md).
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Photo] --> B[Pretrained network<br>describes 28 x 28 patches]
+    B --> C[Compare each patch with<br>patches of good parts]
+    C --> D[Heatmap:<br>distance per patch]
+    D --> E[Score:<br>the worst patch]
+    E --> F{Above the<br>threshold?}
+    F -->|no| G[Accept]
+    F -->|yes| H[Reject,<br>with boxes]
+```
+
+A factory has thousands of good parts and few defective ones, and new defects appear that nobody has
+labelled. So the system stores what good patches look like, and rejects a part if one of its patches
+is far from all of them.
 
 ## Results
 
@@ -86,6 +113,7 @@ the mask, and each connected area gets a box. On calibration images, which are n
 - **Boxes show the place, not the exact outline.** Marked areas are often larger than the defect.
 - **Not every category works this well.** In `capsule`, 32 of 53 defective images get a box on the defect, and in
   `pill` 40 of 68. [All categories](results/localisation.md)
+- **In the final test**, over all 15 categories, 579 of 647 defective images got a box on the defect.
 
 ### What about a defect nobody has seen before?
 
@@ -95,7 +123,7 @@ and tested on held-out images of exactly that type: 15 types in `cable`, `metal_
 | Model | Caught, type known | Caught, type never seen | Image AUROC, type never seen |
 |---|---|---|---|
 | PatchCore, learns from good parts only | 98.3% | 98.3% | 99.81 |
-| Fine-tuned ResNet-18 | 95.3% | 75.6% | 90.95 |
+| Fine-tuned ResNet-18 | 95.3% | 75.7% | 90.95 |
 | Logistic regression on frozen features | 74.6% | 58.5% | 83.09 |
 
 - **The classifier is good at what it knows.** In `metal_nut` it beat PatchCore: 48 of 48 defects caught
@@ -103,7 +131,20 @@ and tested on held-out images of exactly that type: 15 types in `cable`, `metal_
 - **The classifier can name the defect, with mistakes.** In `metal_nut` it named 36 of 48 correctly.
 
 Supervised models learn from part of MVTec's test set, so these numbers are not comparable with
-published ones. There are only 5 to 13 images per type.
+published ones. There are only 5 to 13 images per type. The supervised models also had fewer suitable
+good parts for choosing a threshold, so AUROC, which needs none, is the fairer comparison.
+
+## Limitations
+
+- **About one defect in ten is missed**, and far more in `capsule`, `pill` and `screw`.
+- **One dataset, taken in a laboratory.** Nothing was tested on a real line, or with other light or
+  another camera.
+- **Small test sets.** Each category has 6 to 30 good held-out parts, so single results can be luck.
+- **Slow for a fast line.** On the laptop's CPU, parts must come at most about 4 per second.
+- **It cannot name defects.** The type suggestion exists only for `metal_nut` and is often wrong.
+- **No commercial use** of models trained on MVTec AD.
+
+More in the [model card](models/model_card.md).
 
 ## Setup
 
@@ -163,6 +204,8 @@ Run `make export` once, then `make serve` in one terminal and `make dashboard` i
 | `GET /model/info` | Products, limits, memory bank sizes and final test results |
 | `GET /health` | Whether the service is ready |
 
+![Dashboard: a washer with a scratch is rejected, with a box and a heatmap](docs/images/dashboard.png)
+
 The dashboard inspects single pictures, simulates a conveyor, and shows the history and the measured
 results. It has no model of its own and asks the API.
 
@@ -196,6 +239,18 @@ The dashboard is at http://localhost:8501 and the API at http://localhost:8000/d
 GitHub Actions builds both images after every push, starts the demo from a fresh clone, inspects all
 drawn samples and opens every dashboard page.
 
+## Where things are
+
+| Folder | Content |
+|---|---|
+| `src/vision/` | Data, models, calibration, evaluation and inspection |
+| `api/`, `dashboard/` | The service and the web page |
+| `results/` | Every reported number, written by the code |
+| [`configs/default.yaml`](configs/default.yaml) | All settings |
+| `notebooks/` | Learning notebooks |
+| `tests/` | Tests. They need no dataset |
+| `docker/`, `.github/` | Images and automatic checks |
+
 ## Learning notebooks
 
 The first two use washers drawn in code, so they run without the dataset.
@@ -208,10 +263,6 @@ The first two use washers drawn in code, so they run without the dataset.
   pictures because of the dataset's licence
 
 Run `make notebooks` to execute the first two again.
-
-## Settings
-
-All settings are in [`configs/default.yaml`](configs/default.yaml).
 
 ## Licence
 
