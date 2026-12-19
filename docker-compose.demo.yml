@@ -1,0 +1,29 @@
+# Uses a small model for drawn washers instead of the MVTec models, so no dataset is needed:
+#   make demo-model
+#   docker compose -f docker-compose.yml -f docker-compose.demo.yml up --build
+
+name: industrial-vision-demo # own containers and own history
+
+services:
+  api:
+    volumes:
+      - type: bind
+        source: ./models/demo/onnx
+        target: /app/models/onnx
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./models/demo/data
+        target: /app/data
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./models/demo/thresholds.json
+        target: /app/results/thresholds.json
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./models/demo/settings.yaml
+        target: /app/configs/default.yaml
+        read_only: true
+        bind: { create_host_path: false }

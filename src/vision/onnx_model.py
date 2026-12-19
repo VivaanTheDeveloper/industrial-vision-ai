@@ -21,6 +21,8 @@ class OnnxPatchCore:
 
     def __init__(self, folder: Path, config: PatchCoreConfig) -> None:
         """Load the two networks. Refuse files that were exported with other settings."""
+        if not (folder / "settings.json").is_file():
+            raise FileNotFoundError(f"No exported models in {folder}. Run `make export` first")
         exported = json.loads((folder / "settings.json").read_text(encoding="utf-8"))
         if exported != config.model_dump(mode="json"):
             raise ValueError(f"{folder} was exported with different PatchCore settings")

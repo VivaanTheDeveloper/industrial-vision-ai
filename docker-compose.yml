@@ -1,0 +1,51 @@
+# Starts the API and the dashboard: docker compose up --build
+# The models must exist in models/onnx/ (make export). Without the dataset, use the demo instead:
+# see docker-compose.demo.yml.
+
+name: industrial-vision-ai
+
+x-safer: &safer
+  restart: unless-stopped
+  read_only: true # the programs cannot change their own files
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+services:
+  api:
+    <<: *safer
+    image: industrial-vision-api
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    environment:
+      TZ: Asia/Kolkata # for the log. The history is stored in UTC
+    # 127.0.0.1 means: only this computer can connect. There is no login.
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    volumes:
+      - type: bind
+        source: ./models/onnx
+        target: /app/models/onnx
+        read_only: true
+        bind: { create_host_path: false } # stop with an error instead of creating an empty folder
+      - type: bind # only for the sample pictures. The API also works without them
+        source: ./data
+        target: /app/data
+        read_only: true
+      - history:/history
+
+  dashboard:
+    <<: *safer
+    image: industrial-vision-dashboard
+    build:
+      context: .
+      dockerfile: docker/dashboard.Dockerfile
+    environment:
+      API_URL: http://api:8000
+      TZ: Asia/Kolkata
+    ports: ["127.0.0.1:${DASHBOARD_PORT:-8501}:8501"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  history: # stays when the containers are removed. `docker compose down --volumes` deletes it

@@ -1,0 +1,13 @@
+# Nothing may enter an image unless it is listed here. So private files, dataset images and models
+# cannot slip in by accident, not even new ones that nobody thought of.
+*
+!pyproject.toml
+!uv.lock
+!.streamlit
+!api
+!configs
+!dashboard
+!results
+!src
+results/local
+**/__pycache__

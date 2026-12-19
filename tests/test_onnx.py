@@ -67,8 +67,10 @@ def test_compare_notices_differences():
     assert result["largest_map_difference"] == 3
 
 
-def test_refuses_other_settings_and_an_empty_bank(models):
+def test_refuses_other_settings_and_an_empty_bank(models, tmp_path):
     _, exported, folder = models
+    with pytest.raises(FileNotFoundError, match="make export"):
+        OnnxPatchCore(tmp_path, load_config().patchcore)
     config = load_config().patchcore
     with pytest.raises(ValueError, match="different PatchCore settings"):
         OnnxPatchCore(folder, config)

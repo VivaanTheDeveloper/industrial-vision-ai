@@ -3,10 +3,10 @@
 TORCH ?= gpu
 RUN = uv run --locked --extra $(TORCH)
 
-.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib train localise readme-figure compare-supervised calibrate rehearse final-test export check-onnx benchmark conveyor serve dashboard
+.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts benchmark-accuracy compare-anomalib train localise readme-figure compare-supervised calibrate rehearse final-test export check-onnx benchmark conveyor serve dashboard demo-model smoke-test
 
 help:
-	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib, train, localise, readme-figure, compare-supervised, calibrate, rehearse, final-test, export, check-onnx, benchmark, conveyor, serve, dashboard
+	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts, benchmark-accuracy, compare-anomalib, train, localise, readme-figure, compare-supervised, calibrate, rehearse, final-test, export, check-onnx, benchmark, conveyor, serve, dashboard, demo-model, smoke-test
 
 setup:
 	uv sync --locked --extra $(TORCH)
@@ -117,3 +117,12 @@ serve:
 # Start the dashboard at http://localhost:8501. The service must run already.
 dashboard:
 	$(RUN) python -m streamlit run dashboard/app.py --server.address 127.0.0.1
+
+# Train a small model on drawn washers, for the Docker demo without MVTec. Takes about a minute.
+demo-model:
+	$(RUN) python -m scripts.make_demo_model
+
+# Check the running Docker demo.
+smoke-test:
+	$(RUN) python -m scripts.smoke_test
+	docker compose -f docker-compose.yml -f docker-compose.demo.yml exec -T dashboard python - < scripts/check_pages.py

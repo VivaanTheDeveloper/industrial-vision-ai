@@ -5,22 +5,15 @@ description = "Visual inspection with anomaly detection: PatchCore, ONNX, API an
 readme = "README.md"
 license = "MIT"
 requires-python = "==3.11.*"
+# What an inspection needs. The API image gets these and the group `api`, and no PyTorch.
 dependencies = [
-    "fastapi==0.168.3",
-    "httpx==0.29.0",
-    "matplotlib==3.11.2",
     "numpy==2.4.6",
     "onnxruntime==1.32.0",
     "opencv-python-headless==5.1.0.95",
     "pandas==3.1.2",
     "pillow==13.0.0",
-    "plotly==7.2.0",
     "pydantic==2.14.4",
-    "python-multipart==0.0.37",
     "pyyaml==6.0.5",
-    "scikit-learn==1.9.1",
-    "streamlit==1.68.0",
-    "uvicorn==0.58.0",
 ]
 
 # Pick one. `gpu` is for the laptop, `cpu` is for CI (no CUDA libraries, so much smaller).
@@ -29,11 +22,28 @@ cpu = ["torch==2.14.1", "torchvision==0.29.1"]
 gpu = ["torch==2.14.1", "torchvision==0.29.1"]
 
 [dependency-groups]
+api = [
+    "fastapi==0.168.3",
+    "python-multipart==0.0.37",
+    "uvicorn==0.58.0",
+]
+dashboard = [
+    "httpx==0.29.0",
+    "numpy==2.4.6",
+    "pandas==3.1.2",
+    "pillow==13.0.0",
+    "plotly==7.2.0",
+    "streamlit==1.68.0",
+]
+training = [
+    "matplotlib==3.11.2",
+    "onnx==1.24.0",
+    "onnxscript==0.7.2",
+    "scikit-learn==1.9.1",
+]
 dev = [
     "ipykernel==7.4.0",
     "nbconvert==7.18.0",
-    "onnx==1.24.0",
-    "onnxscript==0.7.2",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "ruff==0.17.8",
@@ -47,6 +57,7 @@ build-backend = "hatchling.build"
 packages = ["src/vision"]
 
 [tool.uv]
+default-groups = ["api", "dashboard", "dev", "training"]
 conflicts = [[{ extra = "cpu" }, { extra = "gpu" }]]
 
 [[tool.uv.index]]

@@ -25,3 +25,37 @@ jobs:
       - run: make check-private
       - run: make lint
       - run: make test
+
+  # Builds the real images and uses them like a visitor would, with the drawn-washer model.
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPOSE_FILE: docker-compose.yml:docker-compose.demo.yml
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: docker compose config --quiet
+      - run: docker compose build
+      - name: Show the image sizes
+        run: docker images --format '{{.Repository}} {{.Size}}' | grep industrial-vision
+      - run: make demo-model
+      - run: docker compose up --detach --wait --wait-timeout 180
+      - run: make smoke-test
+      - name: Check what must not be inside
+        run: |
+          test "$(docker compose exec -T api id -u)" = 1000
+          test "$(docker compose exec -T dashboard id -u)" = 1000
+          ! docker compose exec -T api python -c "import torch"
+          ! docker compose exec -T api python -c "import streamlit"
+          docker compose ps --format '{{.Name}} {{.Status}} {{.Ports}}'
+          docker stats --no-stream --format '{{.Name}} {{.MemUsage}}'
+      - name: The history survives new containers
+        run: |
+          docker compose down
+          docker compose up --detach --wait --wait-timeout 180
+          curl --fail --silent 'http://127.0.0.1:8000/history?limit=1' | grep washer
+      - if: failure()
+        run: docker compose logs

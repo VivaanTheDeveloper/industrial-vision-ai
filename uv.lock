@@ -2101,22 +2101,15 @@ wheels = [
 name = "vision"
 version = "0.1.0"
 source = { editable = "." }
+default-groups = ["api", "dashboard", "dev", "training"]
 dependencies = [
-    { name = "fastapi" },
-    { name = "httpx" },
-    { name = "matplotlib" },
     { name = "numpy" },
     { name = "onnxruntime" },
     { name = "opencv-python-headless" },
     { name = "pandas" },
     { name = "pillow" },
-    { name = "plotly" },
     { name = "pydantic" },
-    { name = "python-multipart" },
     { name = "pyyaml" },
-    { name = "scikit-learn" },
-    { name = "streamlit" },
-    { name = "uvicorn" },
 ]
 
 [package.optional-dependencies]
@@ -2132,49 +2125,75 @@ gpu = [
 ]
 
 [package.dev-dependencies]
+api = [
+    { name = "fastapi" },
+    { name = "python-multipart" },
+    { name = "uvicorn" },
+]
+dashboard = [
+    { name = "httpx" },
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "pillow" },
+    { name = "plotly" },
+    { name = "streamlit" },
+]
 dev = [
     { name = "ipykernel" },
     { name = "nbconvert" },
-    { name = "onnx" },
-    { name = "onnxscript" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "ruff" },
 ]
+training = [
+    { name = "matplotlib" },
+    { name = "onnx" },
+    { name = "onnxscript" },
+    { name = "scikit-learn" },
+]
 
 [package.metadata]
 requires-dist = [
-    { name = "fastapi", specifier = "==0.168.3" },
-    { name = "httpx", specifier = "==0.29.0" },
-    { name = "matplotlib", specifier = "==3.11.2" },
     { name = "numpy", specifier = "==2.4.6" },
     { name = "onnxruntime", specifier = "==1.32.0" },
     { name = "opencv-python-headless", specifier = "==5.1.0.95" },
     { name = "pandas", specifier = "==3.1.2" },
     { name = "pillow", specifier = "==13.0.0" },
-    { name = "plotly", specifier = "==7.2.0" },
     { name = "pydantic", specifier = "==2.14.4" },
-    { name = "python-multipart", specifier = "==0.0.37" },
     { name = "pyyaml", specifier = "==6.0.5" },
-    { name = "scikit-learn", specifier = "==1.9.1" },
-    { name = "streamlit", specifier = "==1.68.0" },
     { name = "torch", marker = "extra == 'cpu'", specifier = "==2.14.1", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "vision", extra = "cpu" } },
     { name = "torch", marker = "extra == 'gpu'", specifier = "==2.14.1", index = "https://download.pytorch.org/whl/cu126", conflict = { package = "vision", extra = "gpu" } },
     { name = "torchvision", marker = "extra == 'cpu'", specifier = "==0.29.1", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "vision", extra = "cpu" } },
     { name = "torchvision", marker = "extra == 'gpu'", specifier = "==0.29.1", index = "https://download.pytorch.org/whl/cu126", conflict = { package = "vision", extra = "gpu" } },
-    { name = "uvicorn", specifier = "==0.58.0" },
 ]
 provides-extras = ["cpu", "gpu"]
 
 [package.metadata.requires-dev]
+api = [
+    { name = "fastapi", specifier = "==0.168.3" },
+    { name = "python-multipart", specifier = "==0.0.37" },
+    { name = "uvicorn", specifier = "==0.58.0" },
+]
+dashboard = [
+    { name = "httpx", specifier = "==0.29.0" },
+    { name = "numpy", specifier = "==2.4.6" },
+    { name = "pandas", specifier = "==3.1.2" },
+    { name = "pillow", specifier = "==13.0.0" },
+    { name = "plotly", specifier = "==7.2.0" },
+    { name = "streamlit", specifier = "==1.68.0" },
+]
 dev = [
     { name = "ipykernel", specifier = "==7.4.0" },
     { name = "nbconvert", specifier = "==7.18.0" },
-    { name = "onnx", specifier = "==1.24.0" },
-    { name = "onnxscript", specifier = "==0.7.2" },
     { name = "pytest", specifier = "==9.2.0" },
     { name = "pytest-cov", specifier = "==7.1.0" },
     { name = "ruff", specifier = "==0.17.8" },
+]
+training = [
+    { name = "matplotlib", specifier = "==3.11.2" },
+    { name = "onnx", specifier = "==1.24.0" },
+    { name = "onnxscript", specifier = "==0.7.2" },
+    { name = "scikit-learn", specifier = "==1.9.1" },
 ]
 
 [[package]]
