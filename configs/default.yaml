@@ -1,0 +1,23 @@
+# The one place for settings. src/vision/config.py checks every value when it loads this file.
+seed: 42
+
+data:
+  root: data/mvtec_ad
+  focus_categories: [metal_nut, screw, transistor]
+
+image:
+  resize: 256
+  crop: 224
+
+patchcore:
+  backbone: wide_resnet50_2
+  layers: [layer2, layer3]
+  neighbourhood: 3       # patch features are averaged over a 3x3 area
+  coreset_ratio: 0.10    # share of patches kept in the memory bank
+
+splits:
+  good_validation_fraction: 0.15   # training good images kept out of the deployed memory bank
+  calibration_fraction: 0.50       # of the test set, stratified by defect type; the rest is held out
+
+calibration:
+  max_false_reject_rate: 0.05      # highest share of good parts we accept rejecting

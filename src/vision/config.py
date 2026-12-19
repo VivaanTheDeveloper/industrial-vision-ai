@@ -1,0 +1,103 @@
+"""Typed settings, loaded from one YAML file.
+
+Why not plain dictionaries: a typo such as ``coreset_ration`` in a dictionary is silently ignored
+and the run uses a default. Here an unknown key or an out-of-range value stops the run at once.
+"""
+
+import random
+from pathlib import Path
+from typing import Annotated, Literal, Self
+
+import numpy as np
+import torch
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_CONFIG = PROJECT_ROOT / "configs" / "default.yaml"
+
+Fraction = Annotated[float, Field(gt=0, lt=1)]
+LayerName = Literal["layer1", "layer2", "layer3", "layer4"]
+
+
+class _Section(BaseModel):
+    """Base for all sections: no unknown keys, and no changes after loading."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class DataConfig(_Section):
+    """Where the dataset is, and which categories the demo focuses on."""
+
+    root: Path
+    focus_categories: tuple[str, ...] = Field(min_length=1)
+
+
+class ImageConfig(_Section):
+    """Resize to ``resize`` pixels, then cut the central ``crop`` pixels."""
+
+    resize: int = Field(gt=0)
+    crop: int = Field(gt=0)
+
+    @model_validator(mode="after")
+    def _crop_fits(self) -> Self:
+        if self.crop > self.resize:
+            raise ValueError(f"crop ({self.crop}) is larger than resize ({self.resize})")
+        return self
+
+
+class PatchCoreConfig(_Section):
+    """PatchCore settings. They are fixed before the benchmark and not tuned on its results."""
+
+    backbone: str
+    layers: tuple[LayerName, ...] = Field(min_length=1)
+    neighbourhood: int = Field(gt=0)
+    coreset_ratio: float = Field(gt=0, le=1)
+
+    @model_validator(mode="after")
+    def _neighbourhood_is_odd(self) -> Self:
+        if self.neighbourhood % 2 == 0:
+            raise ValueError("neighbourhood must be odd, so that it has a centre patch")
+        return self
+
+
+class SplitConfig(_Section):
+    """How images are divided. The held-out part is what calibration leaves over."""
+
+    good_validation_fraction: Fraction
+    calibration_fraction: Fraction
+
+
+class CalibrationConfig(_Section):
+    """The rule for choosing the accept/reject threshold."""
+
+    max_false_reject_rate: Fraction
+
+
+class Config(_Section):
+    """All settings of the project."""
+
+    seed: int = Field(ge=0, lt=2**32)
+    data: DataConfig
+    image: ImageConfig
+    patchcore: PatchCoreConfig
+    splits: SplitConfig
+    calibration: CalibrationConfig
+
+
+def load_config(path: Path = DEFAULT_CONFIG) -> Config:
+    """Read and check a YAML settings file. Relative data paths start at the project root."""
+    config = Config.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    # Joining with an absolute path returns that path, so absolute roots are left alone.
+    data = config.data.model_copy(update={"root": PROJECT_ROOT / config.data.root})
+    return config.model_copy(update={"data": data})
+
+
+def seed_everything(seed: int) -> None:
+    """Seed Python, NumPy and PyTorch (CPU and GPU), so a repeated run draws the same numbers.
+
+    Different hardware or library versions can still give slightly different results.
+    """
+    random.seed(seed)
+    np.random.seed(seed)  # noqa: NPY002 - libraries such as scikit-learn use this global state
+    torch.manual_seed(seed)
