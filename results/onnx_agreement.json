@@ -227,5 +227,11 @@
         "different_box_counts": 0
       }
     }
+  },
+  "type_names": {
+    "metal_nut": {
+      "images": 56,
+      "different_names": 0
+    }
   }
 }

@@ -19,6 +19,11 @@ class TorchEngine:
         """Load the memory bank of a category."""
         self.model.load(bank_path(category))
 
+    def bank_shape(self, category: str) -> tuple[int, int]:
+        """Return the number and length of the stored patches."""
+        self.load(category)
+        return tuple(self.model.bank.shape)
+
     def __call__(self, images: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """Return image scores and anomaly maps."""
         scores, maps = self.model(torch.from_numpy(images))

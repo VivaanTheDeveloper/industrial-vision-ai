@@ -11,7 +11,7 @@ import time
 from collections import deque
 from collections.abc import Callable, Iterator
 from contextlib import closing
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Protocol
 
@@ -23,6 +23,7 @@ from PIL import Image
 from vision.config import Config, load_config
 from vision.data.transforms import read_image
 from vision.inference import Inspection, Inspector
+from vision.pace import arrivals
 
 GREEN, RED, WHITE, GRAY = (40, 150, 80), (200, 45, 45), (255, 255, 255), (170, 175, 180)
 DARK = (28, 32, 38)
@@ -65,20 +66,8 @@ class TimedSource:
 
     def frames(self) -> Iterator[Frame]:
         """Yield each picture when it is due. Picture i arrives i / rate seconds after the start."""
-        started = self.clock()
-        following = 0
-        while True:
-            # Parts that came and went while the model was busy can no longer be inspected.
-            passed = int((self.clock() - started) * self.rate)
-            current = max(following, passed)
-            if current >= self.count:
-                return
-            wait = started + current / self.rate - self.clock()
-            if wait > 0:
-                self.sleep(wait)
-            frame = self.load(current)
-            yield Frame(frame.image, frame.name, frame.truth, current - following)
-            following = current + 1
+        for index, missed in arrivals(self.count, self.rate, self.clock, self.sleep):
+            yield replace(self.load(index), missed=missed)
 
 
 def conveyor(

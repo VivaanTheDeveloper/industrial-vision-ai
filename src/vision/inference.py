@@ -15,7 +15,7 @@ from PIL import Image
 from vision.config import ONNX_FOLDER, THRESHOLDS, Config
 from vision.data.transforms import prepare_image, resize_and_crop
 from vision.localisation import Box, draw_boxes, draw_heatmap, find_defects
-from vision.onnx_model import OnnxPatchCore
+from vision.onnx_model import OnnxPatchCore, OnnxTypeNamer
 
 Engine = Literal["onnx", "torch"]
 
@@ -34,6 +34,7 @@ class Inspection:
     anomaly_map: np.ndarray
     pixel_threshold: float
     latency_ms: float
+    suggested_type: str | None = None  # only for rejected parts of some categories
 
     def heatmap(self, opacity: float = 0.5) -> np.ndarray:
         """Return the photo with the anomaly map on top."""
@@ -67,12 +68,23 @@ class Inspector:
             from vision.torch_engine import TorchEngine  # the API has no PyTorch
 
             self.model = TorchEngine(config.patchcore)
+        self.type_names = {
+            path.stem: OnnxTypeNamer(path) for path in sorted((models / "types").glob("*.onnx"))
+        }
         self.category: str | None = None
 
     @property
     def categories(self) -> list[str]:
         """Return the categories with a tested threshold."""
         return sorted(self.thresholds)
+
+    def bank_shape(self, category: str) -> tuple[int, int]:
+        """Return the number and length of the stored patches."""
+        return self.model.bank_shape(category)
+
+    def version(self, category: str) -> str:
+        """Return a short name for the tested model. A new memory bank gets a new one."""
+        return f"patchcore-{category}-{self.thresholds[category]['model_sha256'][:8]}"
 
     def prepare(self, category: str) -> None:
         """Load a category, and run once so that the first real part is not slow."""
@@ -92,14 +104,17 @@ class Inspector:
         """
         self.prepare(category)
         started = time.perf_counter()
-        scores, maps = self.model(prepare_image(image, self.config.image)[None])
+        prepared = prepare_image(image, self.config.image)[None]
+        scores, maps = self.model(prepared)
         score, anomaly_map = float(scores[0]), maps[0]
         limits = self.thresholds[category]
         rejected = score > limits["image_threshold"]
-        boxes = []
+        boxes, suggested = [], None
         if rejected:
             area = self.config.localisation.min_area
             boxes = find_defects(anomaly_map, limits["pixel_threshold"], area)[1]
+            if category in self.type_names:
+                suggested = self.type_names[category](prepared)
         latency = (time.perf_counter() - started) * 1000
 
         y, x = np.unravel_index(anomaly_map.argmax(), anomaly_map.shape)
@@ -115,4 +130,5 @@ class Inspector:
             anomaly_map=anomaly_map,
             pixel_threshold=limits["pixel_threshold"],
             latency_ms=latency,
+            suggested_type=suggested,
         )

@@ -16,7 +16,7 @@ import torch
 from torch import nn
 
 from vision.config import ONNX_FOLDER, THRESHOLDS, load_config
-from vision.freeze import file_hash
+from vision.freeze import classifier_path, file_hash, load_classifier
 from vision.models.patchcore import PatchCore
 from vision.train import bank_path
 
@@ -91,17 +91,39 @@ def export_bank(model: PatchCore, category: str, folder: Path) -> None:
     np.save(path, model.bank.cpu().numpy().astype(np.float16))
 
 
+def export_type_namer(model: nn.Module, names: list[str], folder: Path, category: str) -> None:
+    """Write the classifier that suggests a defect type, together with the names."""
+    path = folder / "types" / f"{category}.onnx"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    program = torch.onnx.export(
+        model.cpu().eval(),
+        (torch.rand(1, 3, 224, 224),),
+        input_names=["image"],
+        output_names=["outputs"],
+        dynamo=True,
+        verbose=False,
+    )
+    program.model.metadata_props["names"] = json.dumps(names)
+    program.save(path, external_data=False)
+
+
 def main() -> None:
     """Export everything. Only memory banks that passed the final test are accepted."""
     config = load_config()
     model = PatchCore(config.patchcore)
     export_networks(model, ONNX_FOLDER, config.image.crop)
-    frozen = json.loads(THRESHOLDS.read_text(encoding="utf-8"))["patchcore"]
+    thresholds = json.loads(THRESHOLDS.read_text(encoding="utf-8"))
+    frozen = thresholds["patchcore"]
     for category, entry in frozen.items():
         if file_hash(bank_path(category)) != entry["model_sha256"]:
             raise SystemExit(f"The memory bank of {category} is not the tested one")
         model.load(bank_path(category))
         export_bank(model, category, ONNX_FOLDER)
+    for category in config.supervised.type_naming_categories:
+        path = classifier_path(f"{category}_types")
+        if file_hash(path) != thresholds["supervised"][category]["types_model_sha256"]:
+            raise SystemExit(f"The type classifier of {category} is not the tested one")
+        export_type_namer(*load_classifier(path, config, "cpu"), ONNX_FOLDER, category)
     total = sum(path.stat().st_size for path in ONNX_FOLDER.rglob("*") if path.is_file())
     print(f"Wrote {ONNX_FOLDER}: {total / 1024**2:.0f} MB for {len(frozen)} categories")
 

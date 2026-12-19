@@ -16,11 +16,12 @@ import numpy as np
 import pandas as pd
 import torch
 
-from vision.config import ONNX_FOLDER, PROJECT_ROOT, THRESHOLDS, load_config
+from vision.config import ONNX_FOLDER, PROJECT_ROOT, THRESHOLDS, Config, load_config
 from vision.data.datasets import InspectionDataset, batches
+from vision.freeze import classifier_path, load_classifier
 from vision.localisation import find_defects
 from vision.models.patchcore import PatchCore
-from vision.onnx_model import OnnxPatchCore
+from vision.onnx_model import OnnxPatchCore, OnnxTypeNamer
 from vision.train import bank_path
 
 REPORT = PROJECT_ROOT / "results" / "onnx_agreement.json"
@@ -54,6 +55,19 @@ def combine(parts: list[dict[str, float]]) -> dict[str, float]:
     }
 
 
+def compare_type_names(rows: pd.DataFrame, category: str, config: Config) -> dict[str, int]:
+    """Count how often the exported type classifier suggests another name than the original."""
+    model, names = load_classifier(classifier_path(f"{category}_types"), config, "cpu")
+    exported = OnnxTypeNamer(ONNX_FOLDER / "types" / f"{category}.onnx")
+    different = count = 0
+    for batch in batches(InspectionDataset(rows, config.data.root, config.image), size=1):
+        with torch.inference_mode():
+            name = names[int(model(batch["image"]).argmax())]
+        different += name != exported(batch["image"].numpy())
+        count += 1
+    return {"images": count, "different_names": different}
+
+
 def main() -> None:
     """Compare all categories. Stop with an error if any difference is too large."""
     config = load_config()
@@ -85,11 +99,19 @@ def main() -> None:
         total = combine(list(results[device].values()))
         report[f"compared_with_pytorch_on_{device}"] = total | {"categories": results[device]}
         print(device, total)
+    calibration = splits[splits["part"] == "calibration"]
+    report["type_names"] = {}
+    for category in config.supervised.type_naming_categories:
+        rows = calibration[calibration["category"] == category]
+        report["type_names"][category] = compare_type_names(rows, category, config)
+    print(report["type_names"])
     REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     for device in devices:
         total = report[f"compared_with_pytorch_on_{device}"]
         if max(total["largest_score_difference"], total["largest_map_difference"]) > TOLERANCE:
             raise SystemExit(f"The exported models differ too much from PyTorch on {device}")
+    if any(result["different_names"] for result in report["type_names"].values()):
+        raise SystemExit("The exported type classifier gives other names")
 
 
 if __name__ == "__main__":

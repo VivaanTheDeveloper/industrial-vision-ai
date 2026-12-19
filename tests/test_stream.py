@@ -1,16 +1,13 @@
-import json
 import time
 
 import cv2
 import numpy as np
-import pandas as pd
 import pytest
-from PIL import Image
+from conftest import picture
 
 from scripts.capture import central_square, next_path, photo_problems
 from vision import stream
-from vision.config import load_config
-from vision.inference import Inspection, Inspector
+from vision.inference import Inspection
 from vision.localisation import Box
 from vision.stream import CameraSource, Counts, Frame, TimedSource, VideoSource, conveyor, cut
 from vision.synthetic import draw_washer
@@ -27,36 +24,6 @@ class FakeClock:
 
     def sleep(self, seconds):
         self.now += seconds
-
-
-class FakeModel:
-    """Finds dark spots. Takes the place of PatchCore."""
-
-    def __init__(self, *_):
-        self.loaded = []
-
-    def load(self, category):
-        self.loaded.append(category)
-
-    def __call__(self, images):
-        maps = np.clip(-images.mean(axis=1), 0, None)
-        return maps.max(axis=(1, 2)), maps
-
-
-@pytest.fixture
-def inspector(tmp_path, monkeypatch):
-    monkeypatch.setattr("vision.inference.OnnxPatchCore", FakeModel)
-    limits = {"image_threshold": 1.0, "pixel_threshold": 1.0}
-    path = tmp_path / "thresholds.json"
-    path.write_text(json.dumps({"patchcore": {"washer": limits, "nut": limits}}))
-    return Inspector(load_config(), thresholds=path)
-
-
-def picture(spot=False):
-    pixels = np.full((256, 256, 3), 200, np.uint8)
-    if spot:
-        pixels[100:130, 60:100] = 0
-    return Image.fromarray(pixels)
 
 
 def test_inspect_accepts_and_rejects(inspector):
@@ -127,21 +94,8 @@ def test_a_slow_model_misses_parts():
     assert len(seen) + sum(missed for _, missed, _ in seen) == 10
 
 
-def test_conveyor_uses_held_out_images_and_mixes_defects(tmp_path):
-    config = load_config()
-    root = tmp_path / "images"
-    root.mkdir()
-    rows = []
-    for i in range(20):
-        label = "good" if i < 8 else "defect"
-        picture().save(root / f"{i}.png")
-        part = "calibration" if i in (0, 8) else "held_out"
-        kind = "good" if label == "good" else "dent"
-        rows.append((f"{i}.png", "washer", label, kind, part))
-    columns = ["path", "category", "label", "defect_type", "part"]
-    pd.DataFrame(rows, columns=columns).to_csv(tmp_path / "splits.csv", index=False)
-    data = config.data.model_copy(update={"root": root, "splits": tmp_path / "splits.csv"})
-    source = conveyor(config.model_copy(update={"data": data}), "washer", 1000.0, 0.3)
+def test_conveyor_uses_held_out_images_and_mixes_defects(small_dataset):
+    source = conveyor(small_dataset, "washer", 1000.0, 0.3)
     frames = [source.load(i) for i in range(source.count)]
     assert not {"0.png", "8.png"} & {frame.name for frame in frames}
     assert sorted(frame.truth for frame in frames) == ["dent"] * 3 + ["good"] * 7

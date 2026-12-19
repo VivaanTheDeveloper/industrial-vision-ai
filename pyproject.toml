@@ -6,15 +6,21 @@ readme = "README.md"
 license = "MIT"
 requires-python = "==3.11.*"
 dependencies = [
+    "fastapi==0.168.3",
+    "httpx==0.29.0",
     "matplotlib==3.11.2",
     "numpy==2.4.6",
     "onnxruntime==1.32.0",
     "opencv-python-headless==5.1.0.95",
     "pandas==3.1.2",
     "pillow==13.0.0",
+    "plotly==7.2.0",
     "pydantic==2.14.4",
+    "python-multipart==0.0.37",
     "pyyaml==6.0.5",
     "scikit-learn==1.9.1",
+    "streamlit==1.68.0",
+    "uvicorn==0.58.0",
 ]
 
 # Pick one. `gpu` is for the laptop, `cpu` is for CI (no CUDA libraries, so much smaller).

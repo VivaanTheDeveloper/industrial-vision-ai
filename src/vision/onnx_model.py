@@ -36,6 +36,10 @@ class OnnxPatchCore:
         # Stored in half precision to save disk space. The search needs full precision.
         self.bank = np.load(self.folder / "banks" / f"{category}.npy").astype(np.float32)
 
+    def bank_shape(self, category: str) -> tuple[int, int]:
+        """Return the number and length of the stored patches, without loading them."""
+        return np.load(self.folder / "banks" / f"{category}.npy", mmap_mode="r").shape
+
     # The three steps are separate so that the benchmark can time them.
 
     def describe(self, images: np.ndarray) -> np.ndarray:
@@ -71,3 +75,20 @@ class OnnxPatchCore:
     def __call__(self, images: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """Score prepared images, shape (images, 3, 224, 224), like ``PatchCore`` does."""
         return self.finish(self.find_nearest(self.describe(images)), images.shape[-2:])
+
+
+class OnnxTypeNamer:
+    """Guesses the kind of defect. A classifier that was trained on labelled defects.
+
+    It always answers with one of the kinds it knows, even for a new kind. So its answer is only a
+    suggestion, and it is asked only after PatchCore has rejected a part.
+    """
+
+    def __init__(self, path: Path) -> None:
+        """Load an exported classifier. The names are stored inside the file."""
+        self.session = ort.InferenceSession(path, providers=["CPUExecutionProvider"])
+        self.names = json.loads(self.session.get_modelmeta().custom_metadata_map["names"])
+
+    def __call__(self, image: np.ndarray) -> str:
+        """Return the most likely kind for one prepared image, shape (1, 3, 224, 224)."""
+        return self.names[int(self.session.run(None, {"image": image})[0].argmax())]
