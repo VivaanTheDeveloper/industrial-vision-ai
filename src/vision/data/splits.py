@@ -48,7 +48,8 @@ def pick_share(
     """Pick a random share of the images of every defect type, without breaking up groups.
 
     Returns:
-        True for picked images. Each type gives ``fraction`` of its images, rounded down.
+        True for picked images. Each type gives ``fraction`` of its images, rounded down. It can be
+        slightly less if large groups leave no exact solution.
     """
     names, kind = np.unique(types, return_inverse=True)
     room = np.floor(np.bincount(kind) * fraction + 1e-9).astype(int)
@@ -58,9 +59,18 @@ def pick_share(
     members = [np.flatnonzero(groups == group) for group in rng.permutation(np.unique(groups))]
     several = [m for m in members if len(m) > 1]
     single = [m for m in members if len(m) == 1]
+    skipped = []
     for images in several:
         needed = np.bincount(kind[images], minlength=len(names))
         if rng.random() < fraction and (needed <= room).all():
+            picked[images] = True
+            room -= needed
+        else:
+            skipped.append((images, needed))
+    # If chance skipped so many groups that single images cannot fill the room, add some back.
+    available = np.bincount(kind[[m[0] for m in single]], minlength=len(names))
+    for images, needed in skipped:
+        if (needed[room > available] > 0).any() and (needed <= room).all():
             picked[images] = True
             room -= needed
     for images in single:
