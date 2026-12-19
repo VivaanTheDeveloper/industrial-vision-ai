@@ -3,8 +3,8 @@
 A visual inspection system that learns what good parts look like, rejects parts that deviate, and
 shows where the suspicious region is.
 
-**Status:** in development. The project scaffold is ready; no model has been trained yet, so there
-are no results to report.
+**Status:** in development. The dataset is checked and described; no model has been trained yet, so
+there are no results to report.
 
 ## Plan
 
@@ -20,20 +20,24 @@ Needs [uv](https://docs.astral.sh/uv/) and `make`.
 |---|---|
 | `make setup` | Install everything. Add `TORCH=cpu` to this and other commands if you have no NVIDIA GPU |
 | `make gpu-check` | Show whether PyTorch can use the GPU |
+| `make data` | Check, unpack and describe the dataset. [How to download it](data/README.md) |
+| `make eda` | Run the dataset notebook. The copy with pictures stays in `results/local/` |
 | `make test` | Run the tests |
 | `make lint` | Check code style |
 | `make check-private` | Check that no private file, dataset image or weight is in the git history |
 
 ## Learning notebooks
 
-Both use washers drawn in code, so they run without the dataset.
+The first two use washers drawn in code, so they run without the dataset.
 
 - [`00_opencv_basics`](notebooks/00_opencv_basics.ipynb): find a scratch with classic image
   processing, then see where that approach breaks
 - [`01_cv_tasks_overview`](notebooks/01_cv_tasks_overview.ipynb): classification, detection,
   segmentation and anomaly detection on the same part
+- [`02_mvtec_eda`](notebooks/02_mvtec_eda.ipynb): a first look at MVTec AD. Committed without
+  pictures because of the dataset's licence
 
-Run `make notebooks` to execute them again.
+Run `make notebooks` to execute the first two again.
 
 ## Settings
 
