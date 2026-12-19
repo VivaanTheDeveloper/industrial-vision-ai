@@ -72,9 +72,10 @@ train:
 localise:
 	$(RUN) python -m vision.localisation_report
 
-# Draw the README example. It uses washers drawn in code, so it may be published.
-readme-figure:
+# Draw the README example and the live demo. They use washers drawn in code, so they may be published.
+readme-figure: demo-model
 	$(RUN) python scripts/draw_readme_figure.py
+	$(RUN) python -m scripts.draw_demo_gif
 
 # Compare PatchCore with supervised models on the focus categories. Run `make train` first.
 compare-supervised:
