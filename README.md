@@ -3,7 +3,7 @@
 A visual inspection system that learns what good parts look like, rejects parts that deviate, and
 shows where the suspicious region is.
 
-**Status:** in development. The dataset is checked and described; no model has been trained yet, so
+**Status:** in development. The dataset is checked and split; no model has been trained yet, so
 there are no results to report.
 
 ## Plan
@@ -21,6 +21,8 @@ Needs [uv](https://docs.astral.sh/uv/) and `make`.
 | `make setup` | Install everything. Add `TORCH=cpu` to this and other commands if you have no NVIDIA GPU |
 | `make gpu-check` | Show whether PyTorch can use the GPU |
 | `make data` | Check, unpack and describe the dataset. [How to download it](data/README.md) |
+| `make splits` | Divide the images into parts, and stop if anything leaks |
+| `make shortcuts` | Test whether trivial image statistics give the answer away |
 | `make eda` | Run the dataset notebook. The copy with pictures stays in `results/local/` |
 | `make test` | Run the tests |
 | `make lint` | Check code style |

@@ -3,10 +3,10 @@
 TORCH ?= gpu
 RUN = uv run --locked --extra $(TORCH)
 
-.PHONY: help setup lint format test check-private gpu-check notebooks data eda
+.PHONY: help setup lint format test check-private gpu-check notebooks data eda same-part splits shortcuts
 
 help:
-	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda
+	@echo Targets: setup, lint, format, test, check-private, gpu-check, notebooks, data, eda, same-part, splits, shortcuts
 
 setup:
 	uv sync --locked --extra $(TORCH)
@@ -43,3 +43,15 @@ data:
 # Run the dataset notebook. The copy with MVTec images goes to results/local/, which git ignores.
 eda:
 	$(RUN) jupyter nbconvert --to notebook --execute --output-dir results/local notebooks/02_mvtec_eda.ipynb
+
+# Find photos of the same part. The result is committed, so this is rarely needed. Takes minutes.
+same-part:
+	$(RUN) python -m vision.data.same_part
+
+# Decide which image is used for what. Stops if anything leaks.
+splits:
+	$(RUN) python -m vision.data.splits
+
+# Try to tell good from defective with trivial numbers such as brightness. Takes minutes.
+shortcuts:
+	$(RUN) python -m vision.shortcuts

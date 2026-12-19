@@ -42,6 +42,34 @@ or defective, and each defective one has a pixel mask.
 | `width`, `height` | Size in pixels |
 | `channels` | 1 for grayscale, 3 for colour |
 
+## Splits
+
+`make splits` writes `data/splits.csv`. Counts and the file's hash are in
+[`results/split_report.json`](../results/split_report.json).
+
+| Part | Comes from | Used for |
+|---|---|---|
+| `fit` | training good, 85% | memory bank of the deployed model |
+| `validation` | training good, 15% | calibration: good parts the model has not seen |
+| `calibration` | test, 50% of each defect type | choosing the threshold; training the classifier |
+| `held_out` | test, the rest | final numbers, once |
+
+The standard benchmark uses MVTec's own train and test sets instead.
+
+## Two problems in the dataset
+
+**The same part can appear twice.** [`configs/same_part_pairs.csv`](../configs/same_part_pairs.csv)
+lists 162 pairs of photos that seem to show the same part or piece of material. Our splits keep them
+together. MVTec's own split does not: 19 pairs in `tile` and 6 in `leather` cross its training and
+test sets. The `tile` ones are tiles photographed before and after they were damaged.
+
+**Photo sessions differ.** In some categories, simple image statistics separate groups of images that
+should look alike. See [`results/shortcut_report.json`](../results/shortcut_report.json).
+- In `screw`, background brightness alone separates good from defective test images (AUROC 1.00),
+  because the good ones were photographed darker. `hazelnut` is similar (0.98).
+- In `carpet`, `hazelnut`, `leather`, `metal_nut` and `screw`, the same statistics tell MVTec's
+  training good images from its test good images (AUROC 0.96 or more).
+
 ## Worth knowing
 
 - `grid`, `screw` and `zipper` are grayscale.

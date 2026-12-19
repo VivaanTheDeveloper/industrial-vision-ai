@@ -1,0 +1,272 @@
+{
+  "bottle": {
+    "defect": {
+      "auroc": 0.757,
+      "luck_95": 0.641
+    },
+    "defect_background_only": {
+      "auroc": 0.5,
+      "luck_95": 0.5
+    },
+    "session": {
+      "auroc": 0.724,
+      "luck_95": 0.631
+    },
+    "session_best_feature": [
+      "brightness",
+      0.767
+    ]
+  },
+  "cable": {
+    "defect": {
+      "auroc": 0.444,
+      "luck_95": 0.59
+    },
+    "defect_background_only": {
+      "auroc": 0.515,
+      "luck_95": 0.591
+    },
+    "session": {
+      "auroc": 0.795,
+      "luck_95": 0.582
+    },
+    "session_best_feature": [
+      "corner_brightness",
+      0.796
+    ]
+  },
+  "capsule": {
+    "defect": {
+      "auroc": 0.738,
+      "luck_95": 0.619
+    },
+    "defect_background_only": {
+      "auroc": 0.666,
+      "luck_95": 0.615
+    },
+    "session": {
+      "auroc": 0.508,
+      "luck_95": 0.63
+    },
+    "session_best_feature": [
+      "brightness",
+      0.636
+    ]
+  },
+  "carpet": {
+    "defect": {
+      "auroc": 0.849,
+      "luck_95": 0.614
+    },
+    "defect_background_only": {
+      "auroc": 0.737,
+      "luck_95": 0.624
+    },
+    "session": {
+      "auroc": 0.995,
+      "luck_95": 0.621
+    },
+    "session_best_feature": [
+      "centre_y",
+      0.953
+    ]
+  },
+  "grid": {
+    "defect": {
+      "auroc": 0.881,
+      "luck_95": 0.652
+    },
+    "defect_background_only": {
+      "auroc": 0.807,
+      "luck_95": 0.635
+    },
+    "session": {
+      "auroc": 0.711,
+      "luck_95": 0.633
+    },
+    "session_best_feature": [
+      "brightness",
+      0.797
+    ]
+  },
+  "hazelnut": {
+    "defect": {
+      "auroc": 0.97,
+      "luck_95": 0.599
+    },
+    "defect_background_only": {
+      "auroc": 0.976,
+      "luck_95": 0.602
+    },
+    "session": {
+      "auroc": 0.961,
+      "luck_95": 0.579
+    },
+    "session_best_feature": [
+      "corner_brightness",
+      0.965
+    ]
+  },
+  "leather": {
+    "defect": {
+      "auroc": 0.894,
+      "luck_95": 0.642
+    },
+    "defect_background_only": {
+      "auroc": 0.711,
+      "luck_95": 0.604
+    },
+    "session": {
+      "auroc": 0.994,
+      "luck_95": 0.614
+    },
+    "session_best_feature": [
+      "file_kb",
+      0.971
+    ]
+  },
+  "metal_nut": {
+    "defect": {
+      "auroc": 0.783,
+      "luck_95": 0.651
+    },
+    "defect_background_only": {
+      "auroc": 0.625,
+      "luck_95": 0.628
+    },
+    "session": {
+      "auroc": 0.993,
+      "luck_95": 0.647
+    },
+    "session_best_feature": [
+      "corner_brightness",
+      0.987
+    ]
+  },
+  "pill": {
+    "defect": {
+      "auroc": 0.739,
+      "luck_95": 0.63
+    },
+    "defect_background_only": {
+      "auroc": 0.686,
+      "luck_95": 0.606
+    },
+    "session": {
+      "auroc": 0.504,
+      "luck_95": 0.629
+    },
+    "session_best_feature": [
+      "centre_x",
+      0.586
+    ]
+  },
+  "screw": {
+    "defect": {
+      "auroc": 1.0,
+      "luck_95": 0.623
+    },
+    "defect_background_only": {
+      "auroc": 1.0,
+      "luck_95": 0.593
+    },
+    "session": {
+      "auroc": 0.997,
+      "luck_95": 0.605
+    },
+    "session_best_feature": [
+      "corner_brightness",
+      0.997
+    ]
+  },
+  "tile": {
+    "defect": {
+      "auroc": 0.855,
+      "luck_95": 0.624
+    },
+    "defect_background_only": {
+      "auroc": 0.51,
+      "luck_95": 0.609
+    },
+    "session": {
+      "auroc": 0.767,
+      "luck_95": 0.602
+    },
+    "session_best_feature": [
+      "contrast",
+      0.757
+    ]
+  },
+  "toothbrush": {
+    "defect": {
+      "auroc": 0.731,
+      "luck_95": 0.681
+    },
+    "defect_background_only": {
+      "auroc": 0.768,
+      "luck_95": 0.645
+    },
+    "session": {
+      "auroc": 0.438,
+      "luck_95": 0.643
+    },
+    "session_best_feature": [
+      "file_kb",
+      0.603
+    ]
+  },
+  "transistor": {
+    "defect": {
+      "auroc": 0.655,
+      "luck_95": 0.641
+    },
+    "defect_background_only": {
+      "auroc": 0.521,
+      "luck_95": 0.598
+    },
+    "session": {
+      "auroc": 0.795,
+      "luck_95": 0.582
+    },
+    "session_best_feature": [
+      "centre_y",
+      0.743
+    ]
+  },
+  "wood": {
+    "defect": {
+      "auroc": 0.92,
+      "luck_95": 0.651
+    },
+    "defect_background_only": {
+      "auroc": 0.819,
+      "luck_95": 0.665
+    },
+    "session": {
+      "auroc": 0.845,
+      "luck_95": 0.644
+    },
+    "session_best_feature": [
+      "contrast",
+      0.783
+    ]
+  },
+  "zipper": {
+    "defect": {
+      "auroc": 0.795,
+      "luck_95": 0.609
+    },
+    "defect_background_only": {
+      "auroc": 0.491,
+      "luck_95": 0.509
+    },
+    "session": {
+      "auroc": 0.75,
+      "luck_95": 0.614
+    },
+    "session_best_feature": [
+      "contrast",
+      0.662
+    ]
+  }
+}
