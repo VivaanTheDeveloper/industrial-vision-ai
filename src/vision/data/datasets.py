@@ -1,5 +1,7 @@
 """Feed prepared images to PyTorch."""
 
+from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -41,3 +43,22 @@ class InspectionDataset(Dataset):
             "is_defect": row["label"] == "defect",
             "path": row["path"],
         }
+
+
+def batches(dataset: InspectionDataset, size: int = 16) -> Iterator[dict[str, object]]:
+    """Yield the images in order, in batches.
+
+    Threads load the images, because Pillow works in parallel there. PyTorch's DataLoader would
+    start extra processes instead, and each needs hundreds of megabytes of memory on Windows.
+    """
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for start in range(0, len(dataset), size):
+            items = list(
+                pool.map(dataset.__getitem__, range(start, min(start + size, len(dataset))))
+            )
+            yield {
+                "image": torch.stack([item["image"] for item in items]),
+                "mask": torch.stack([item["mask"] for item in items]),
+                "is_defect": torch.tensor([item["is_defect"] for item in items]),
+                "path": [item["path"] for item in items],
+            }

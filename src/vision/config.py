@@ -56,9 +56,12 @@ class PatchCoreConfig(_Section):
     """PatchCore settings. They are fixed before the benchmark and not tuned on its results."""
 
     backbone: str
+    weights: str
     layers: tuple[LayerName, ...] = Field(min_length=1)
     neighbourhood: int = Field(gt=0)
     coreset_ratio: float = Field(gt=0, le=1)
+    projection_size: int = Field(gt=0)
+    smoothing_sigma: float = Field(gt=0)
 
     @model_validator(mode="after")
     def _neighbourhood_is_odd(self) -> Self:
